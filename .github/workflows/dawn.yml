@@ -21,6 +21,10 @@ jobs:
   patch:
     runs-on: ubuntu-latest
     steps:
+      - name: 노트 저장소가 쉬지 않게 한 번 접속
+        run: |
+          curl -s -m 20 -o /dev/null -X POST "https://tcfbcyirycpupgndtepc.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_8mi5yxSRfUaJYIcvbiVBNw_Khgfuy4t" -H "Content-Type: application/json" -d "{}" || true
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
