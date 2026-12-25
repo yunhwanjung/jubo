@@ -176,6 +176,31 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.6}
 <style>/* 절기: christmas */:root:root:root{--bg:#1f4d38;--surface:#fffdfb;--ink:#2e332f;--muted:#565d55;--line:#ecdfd8;--teal:#38704f;--teal-soft:#e1f0e4;--earth:#b01e28;--rose-soft:#fae0dd;--rose-line:#c9202b;--green-line:#b5d6bd;--veil:rgba(255,255,255,0);color-scheme:light}.backdrop{background:linear-gradient(rgba(18,50,35,.30),rgba(18,50,35,.30)),url(img/christmas-tree.jpg) center top/cover no-repeat #1f4d38}.mast .nm,.hero h1,.sec,.month h2{color:#fdf8f2}.pb .sec,.card .sec{color:var(--ink)}.mast .sb,.meta,.yl,.month .mnote,footer{color:#d6e5da}.meta span+span::before{background:#f3e3c3}.logo,.yt,.order,.card,.mcard,.past,.adv{border:1px solid var(--rose-line)}.hero>.kicker{color:#f3e3c3}.sm-head .kicker{color:var(--earth)}.adv{background:#fffdfb}.adv-k{color:var(--earth)}.adv-v{background:var(--rose-soft)}.on{border-color:var(--green-line);background:var(--teal-soft)}.order>li:nth-child(odd) .on{border-color:var(--rose-line);background:var(--rose-soft);color:var(--earth)}.order>li:nth-child(odd) .item[open]>summary{background:var(--rose-soft)}.news>li:nth-child(odd)::marker{color:var(--earth)}.sermon blockquote{background:var(--rose-soft)}.fold,.back,.btn{border-color:var(--rose-line)}.back{background:var(--surface)}</style>
 
 <style>
+/* 새벽말씀동행 탭과 하루 화면. 색은 주보의 변수를 그대로 쓴다. 글자 뒤에는 늘 --surface(배경 그림이 바뀌어도 읽힌다) */
+.dtabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.dtabs a{flex:1;display:grid;place-items:center;min-height:48px;padding:4px 6px;border-radius:10px;font-weight:700;color:var(--muted);text-decoration:none}
+.dtabs a[aria-current]{background:var(--teal);color:var(--surface)}
+#dawnview{gap:16px}#day,#med{display:flex;flex-direction:column;gap:16px}#med:empty,#dnav:empty{display:none}
+.dbox{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;word-break:keep-all}
+#dawnview h2{font-family:var(--display);font-size:26px;line-height:1.3;margin:0}#dawnview h3{font-family:var(--display);font-size:20px;margin:0}#dawnview .m{color:var(--muted);font-size:15px}
+.dnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.dnav a{min-height:44px;display:flex;align-items:center;padding:0 8px;font-weight:700;font-size:16px;color:var(--teal);text-decoration:none}.dnav a:last-child{justify-content:flex-end}
+.dnav input{font:inherit;font-size:16px;min-height:44px;width:150px;padding:4px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.dplay{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--teal-soft);color:var(--ink);text-decoration:none}.dplay.col{flex-direction:column;align-items:stretch;gap:8px}.dplay audio{width:100%}
+.dplay i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--teal);display:grid;place-items:center}.dplay i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--surface);margin-left:4px}
+.dpic{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.dpic img{display:block;width:100%;height:auto}
+.dpic figcaption{padding:16px 18px;font-family:var(--display);font-size:23px;font-weight:700;line-height:1.4;word-break:keep-all}
+.dtheme{margin:0;padding:18px;border-radius:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-family:var(--display);font-size:23px;font-weight:700;line-height:1.4;word-break:keep-all}.dtheme span{display:block;font-family:var(--body);font-size:15px;color:var(--teal)}
+.d4{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.d4 li{padding:12px 0;border-top:1px solid var(--line);line-height:1.6}.d4 li:first-child{border:0;padding-top:0}.d4 li:last-child{padding-bottom:0}.d4 b{display:block;color:var(--teal);font-size:15px}
+.dser{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dser a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--teal-soft);color:var(--ink);text-decoration:none}
+.dser i{flex:none;width:36px;height:26px;border-radius:7px;background:#c4302b;display:grid;place-items:center}.dser i::after{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff;margin-left:2px}
+.dser b{display:block;line-height:1.45}.dser span span{font-size:15px;color:var(--muted)}
+#dawnview summary{cursor:pointer;min-height:46px;display:grid;place-items:center;border:1.5px solid var(--teal);border-radius:12px;color:var(--teal);font-weight:700;list-style:none}#dawnview summary::-webkit-details-marker{display:none}#dawnview details[open] summary{margin-bottom:8px}
+.dsave{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:12px;background:var(--teal);color:var(--surface);cursor:pointer}
+:is(.dtabs a,.dnav a,.dnav input,.dser a,.dplay,.dsave,#dawnview summary):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+<style>
 /* 배경색(--bg)은 절기마다 어두워질 수 있어 쓰지 않는다. 글자 뒤에는 늘 --surface를 쓴다 */
 /* 노트쓰기 기능 전용 모양. 주보의 색 변수(--teal 등)를 그대로 쓴다 */
 [hidden]{display:none!important}
@@ -262,6 +287,10 @@ dialog,.resume,.howto,.week,#nsum{word-break:keep-all}
 
 .nb .lnk{padding:6px 8px}.nb .row{gap:0 2px}
 #note-sort{background:var(--surface);padding:6px 14px}
+/* 내 노트: 설교노트 | 말씀묵상 */
+.nseg{display:flex;gap:8px}.nseg a{flex:1;display:grid;place-items:center;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;text-decoration:none}.nseg a[aria-current]{border-color:var(--teal);color:var(--teal)}.nseg a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ent .th{font-family:var(--display);font-weight:700}
+#med .memo{margin:0;border-width:0;padding:0;border-radius:0}#med .nb{margin:0}
 </style>
 <div class="backdrop" aria-hidden="true"></div>
 <div class="wrap">
@@ -6955,7 +6984,8 @@ dialog,.resume,.howto,.week,#nsum{word-break:keep-all}
 <li>"감정이 아닌 하나님의 뜻이 나를 이끄는 삶"을 살기 위해 이번 주 구체적으로 실천할 한 가지는 무엇인가요?</li>
 </ol></div><button class="fold" type="button">접기 <span aria-hidden="true">▲</span></button></div></details></li><li><details class="item"><summary><span class="on">5</span><span class="ol"><span class="ot">찬양</span><span class="os">397장</span></span><span class="chev" aria-hidden="true"></span></summary><div class="ib"><div class="hymns"><figure class="hymn"><figcaption><span class="hn">397장</span> 주 사랑 안에 살면</figcaption><div class="score"><img src="hymns/397.jpg" alt="주 사랑 안에 살면 악보" loading="lazy" decoding="async"></div></figure></div><button class="fold" type="button">접기 <span aria-hidden="true">▲</span></button></div></details></li><li><div class="item plain"><span class="on">6</span><span class="ol"><span class="ot">결단기도</span></span></div></li><li><div class="item plain"><span class="on">7</span><span class="ol"><span class="ot">축도</span></span></div></li></ol><button class="fold" type="button">이 주보 접기 <span aria-hidden="true">▲</span></button></div></details></div></section>
 
-  <section id="notes" class="view" hidden><a class="back" href="#home"><span aria-hidden="true">←</span> 이번 주 주보</a><div class="nhead"><h2>내 설교노트</h2><p id="note-sum"></p></div><div class="tools" id="note-tools" hidden><input class="find" id="note-find" type="search" placeholder="노트에서 찾기" aria-label="노트에서 찾기"><div class="row"><button type="button" class="lnk" id="note-sort">오래된 설교부터 보기</button><button type="button" class="pill" id="note-save">파일로 내려받기</button></div></div><div id="note-list" style="display:flex;flex-direction:column;gap:16px"></div></section>
+  <section id="dawnview" class="view" hidden><div id="day"></div><div id="med"></div><div id="dnav"></div></section>
+  <section id="notes" class="view" hidden><a class="back" href="#home"><span aria-hidden="true">←</span> 이번 주 주보</a><div class="nhead"><h2 id="note-title">내 설교노트</h2><nav class="nseg" id="note-seg" aria-label="노트 종류" hidden><a href="#notes">설교노트</a><a href="#notes-d">말씀묵상</a></nav><p id="note-sum"></p></div><div class="tools" id="note-tools" hidden><input class="find" id="note-find" type="search" placeholder="노트에서 찾기" aria-label="노트에서 찾기"><div class="row"><button type="button" class="lnk" id="note-sort">오래된 설교부터 보기</button><button type="button" class="pill" id="note-save">파일로 내려받기</button></div></div><div id="note-list" style="display:flex;flex-direction:column;gap:16px"></div></section>
   <footer>수서동행교회 · 서울 강남구 자곡동 293<br>우리은행 1005-604-170515 수서동행교회</footer>
 </div>
 
@@ -7004,6 +7034,81 @@ dialog,.resume,.howto,.week,#nsum{word-break:keep-all}
 })();
 </script>
 
+<script type="application/json" id="read-config">{"pilot": true, "start": "20270101", "end": "20271231", "v": "d4c4adaa0d", "books": {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"}}</script>
+<script>
+/* 새벽말씀동행: 위쪽 탭과 날마다의 말씀 화면. 자료는 read/ 폴더에 있고 build.py가 달마다 한 파일로 묶는다.
+   나의 묵상 칸은 note/notes.js가 #med 자리에 채운다(노트쓰기를 꺼도 말씀 화면은 그대로 보인다). */
+(() => {
+const R = JSON.parse(document.getElementById("read-config").textContent);
+let old = null; try { old = localStorage.getItem("jubo-note-on"); } catch (e) {}
+if (R.pilot && !/[?&]note=1(&|$)/.test(location.search) && old !== "1") return;   // 시범 기간: 초대받은 휴대폰에서만
+
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
+const date = k => new Date(Date.UTC(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6))), key = d => d.toISOString().slice(0, 10).replace(/-/g, "");
+const add = (k, n) => key(new Date(+date(k) + n * 864e5));
+const label = k => `${+k.slice(0, 4)}년 ${+k.slice(4, 6)}월 ${+k.slice(6)}일 ${"일월화수목금토"[date(k).getUTCDay()]}요일`;
+const seoul = () => key(new Date(Date.now() + 9 * 36e5));                          // 한국 날짜
+const today = () => { const t = seoul(); return t < R.start ? R.start : t > R.end ? R.end : t; };
+const api = window.juboRead = { cur: null, books: R.books, label };
+
+const tab = (h, t) => el("a", { href: "#" + h, textContent: t });
+const home = tab("home", "주일 주보"), read = tab("dawn", "새벽말씀동행");
+const tabs = el("nav", { className: "dtabs" }, home, read); tabs.setAttribute("aria-label", "주보와 말씀"); $(".mast").after(tabs);
+
+const months = {};
+const month = k => months[k.slice(0, 6)] ||= fetch(`read/${k.slice(0, 6)}.json?v=${R.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete months[k.slice(0, 6)]; throw e; });
+const link = (x) => el("li", {}, el("a", { href: "https://www.youtube.com/watch?v=" + x.v, target: "_blank", rel: "noopener" }, el("i", { ariaHidden: "true" }), el("span", {}, el("b", { textContent: x.t }), el("span", { textContent: `${x.b} · ${x.y}년` }))));
+const list = a => el("ul", { className: "dser" }, ...a.map(link));
+
+function nav(k) {
+  const t = today(), pick = el("input", { type: "date", value: k.replace(/(....)(..)(..)/, "$1-$2-$3"), min: R.start.replace(/(....)(..)(..)/, "$1-$2-$3"), max: t.replace(/(....)(..)(..)/, "$1-$2-$3") });
+  pick.setAttribute("aria-label", "날짜 고르기"); pick.onchange = () => { const v = pick.value.replace(/-/g, ""); if (v >= R.start && v <= today()) location.hash = "d" + v; };
+  const go = (n, text) => { const to = add(k, n), ok = to >= R.start && to <= t; return ok ? el("a", { href: "#d" + to, textContent: text }) : el("span"); };
+  const n = el("nav", { className: "dnav" }, go(-1, "← 전날"), pick, go(1, "다음 날 →")); n.setAttribute("aria-label", "날짜 옮기기"); return n;
+}
+function sound(a) {
+  if (!a) return null;
+  if (/^https:\/\/|^read\//.test(a) && /\.(mp3|m4a)$/.test(a)) { const p = el("audio", { controls: true, preload: "none", src: a }); p.setAttribute("aria-label", "오늘 말씀 녹음"); return el("div", { className: "dplay col" }, el("b", { textContent: "오늘 말씀 듣기" }), p); }
+  return el("a", { className: "dplay", href: "https://www.youtube.com/watch?v=" + a, target: "_blank", rel: "noopener" }, el("i", { ariaHidden: "true" }), el("b", { textContent: "오늘 말씀 듣기" }));
+}
+let want = "";
+async function draw(k) {
+  want = k; const body = $("#day");
+  if (api.cur?.key !== k) { api.cur = null; $("#med").replaceChildren(); body.replaceChildren(el("div", { className: "dbox" }, el("h2", { textContent: "새벽말씀동행" }), el("p", { className: "m", textContent: label(k) }), el("p", { textContent: "말씀을 불러오고 있습니다." }))); }
+  let d; try { d = (await month(k))[k]; if (!d) throw new Error("none"); } catch (e) {
+    if (want !== k) return; const b = el("button", { type: "button", className: "dsave", textContent: "다시 불러오기" }); b.onclick = () => draw(k);
+    body.replaceChildren(el("div", { className: "dbox" }, el("h2", { textContent: "새벽말씀동행" }), el("p", { textContent: "말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요." }), b)); return;
+  }
+  if (want !== k) return;
+  const n = Math.round((date(k) - date(R.start)) / 864e5) + 1, early = seoul() < R.start && k === R.start;
+  const theme = d.theme && (d.img ? el("figure", { className: "dpic" }, el("img", { src: d.img, alt: d.alt || "" }), el("figcaption", { textContent: d.theme })) : el("p", { className: "dtheme" }, el("span", { textContent: "오늘의 주제" }), d.theme));
+  const s = d.sermons || [];
+  body.replaceChildren(...[
+    el("div", { className: "dbox" }, el("div", {}, el("h2", { textContent: "새벽말씀동행" }), el("p", { className: "m", textContent: `${label(k)} · ${n}일째` })), early ? el("p", { className: "m", textContent: "1월 1일부터 시작합니다. 첫날 말씀을 미리 보실 수 있습니다." }) : null,
+      el("p", { className: "dread", textContent: d.read.join(", ") }), sound(d.audio)),
+    theme || null,
+    d.points ? el("div", { className: "dbox" }, el("ul", { className: "d4" }, ...d.read.map(r => el("li", {}, el("b", { textContent: r }), d.points[r] || "")))) : null,
+    s.length ? el("div", { className: "dbox" }, el("div", {}, el("h3", { textContent: "함께 들으면 좋은 새벽설교" }), el("p", { className: "m", textContent: "오늘 본문으로 전한 지난 설교입니다." })), list(s.slice(0, 2)), s.length > 2 ? el("details", {}, el("summary", { textContent: `${s.length - 2}편 더 보기` }), list(s.slice(2))) : null) : null,
+    ].filter(Boolean));
+  $("#dnav").replaceChildren(nav(k));
+  api.cur = { key: k, read: d.read.join(", "), theme: d.theme || "", ask: d.ask || "오늘 말씀에서 마음에 남은 것은 무엇인가요?" };
+  document.dispatchEvent(new Event("jubo-day"));
+}
+function route() {
+  const h = location.hash.slice(1), m = /^d(\d{8})$/.exec(h), k = m ? m[1] : h === "dawn" ? today() : "", on = !!k && k >= R.start && k <= R.end;
+  const mine = on || h === "notes-d";
+  [[home, !mine], [read, mine]].forEach(([a, x]) => x ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (h === "home") setTimeout(() => scrollTo(0, 0), 40);   // 브라우저가 #home 자리로 내려 탭이 가려지는 것을 막는다
+  if (!on) return;
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "dawnview"); scrollTo(0, 0); draw(k);
+}
+addEventListener("hashchange", route);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && location.hash === "#dawn" && api.cur && api.cur.key !== today()) route(); });   // 밤새 열어 둔 화면
+route();
+})();
+</script>
+
 <script type="application/json" id="note-config">{"pilot": true, "contact": "010-3376-8367", "url": "https://tcfbcyirycpupgndtepc.supabase.co", "key": "sb_publishable_8mi5yxSRfUaJYIcvbiVBNw_Khgfuy4t", "home": "https://yunhwanjung.github.io/jubo/", "lib": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js", "sri": "sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV", "weeks": [{"key": "20261225", "date": "2026년 12월 25일", "title": "성탄, 하나님의 환대", "ref": "요한복음 1장 14절"}, {"key": "20261220", "date": "2026년 12월 20일", "title": "근심이 끝나야 기뻐할 수 있을까요?", "ref": "요한복음 16장 16–24절"}, {"key": "20261213", "date": "2026년 12월 13일", "title": "더 깊이 보면, 사랑하게 됩니다", "ref": "요한복음 16장 12–15절"}, {"key": "20261206", "date": "2026년 12월 6일", "title": "어떤 왕 아래에서 살고 있습니까?", "ref": "요한복음 16장 8–11절"}, {"key": "20261129", "date": "2026년 11월 29일", "title": "끝까지 들어야 할 말씀", "ref": "요한복음 16장 4절 뒷부분–7절"}, {"key": "20261122", "date": "2026년 11월 22일", "title": "끝까지 붙어 있는 가지", "ref": "요한복음 15장 18절–16장 4절 앞부분"}, {"key": "20261115", "date": "2026년 11월 15일", "title": "서로에게 안전한 공동체", "ref": "요한복음 15장 11-17절"}, {"key": "20261108", "date": "2026년 11월 8일", "title": "환대하는 공동체", "ref": "스가랴 3장 8-10절"}, {"key": "20261101", "date": "2026년 11월 1일", "title": "나는 가지입니다", "ref": "요한복음 15장 1-11절"}, {"key": "20261025", "date": "2026년 10월 25일", "title": "예수님이 남겨주신 평화", "ref": "요한복음 14장 25-31절"}, {"key": "20261018", "date": "2026년 10월 18일", "title": "사랑이 먼저 찾아옵니다", "ref": "요한복음 14장 15-24절"}, {"key": "20261011", "date": "2026년 10월 11일", "title": "그보다 더 큰 일", "ref": "요한복음 14장 11-14절"}, {"key": "20261004", "date": "2026년 10월 4일", "title": "강하고 담대하라", "ref": "디모데후서 3장 1-5절"}, {"key": "20260927", "date": "2026년 9월 27일", "title": "하나님이 더 오래 머무시는 자리", "ref": "스바냐 2장 1-15절"}, {"key": "20260920", "date": "2026년 9월 20일", "title": "하나님이 보이지 않을 때", "ref": "요한복음 14장 7-11절"}, {"key": "20260913", "date": "2026년 9월 13일", "title": "길을 물었더니", "ref": "요한복음 14장 1-6절"}, {"key": "20260906", "date": "2026년 9월 6일", "title": "지금은 따라올 수 없으나", "ref": "요한복음 13장 36-38절"}, {"key": "20260830", "date": "2026년 8월 30일", "title": "서로 사랑하면 세상이 봅니다", "ref": "요한복음 13장 31-35절"}, {"key": "20260823", "date": "2026년 8월 23일", "title": "빵은 받고 사랑은 거절할 때", "ref": "요한복음 13장 21-30절"}, {"key": "20260816", "date": "2026년 8월 16일", "title": "아시면서도 맡기셨다", "ref": "요한복음 13장 18-20절"}, {"key": "20260809", "date": "2026년 8월 9일", "title": "끝까지 사랑하신 분을 따라", "ref": "요한복음 13장 1-2절, 12-17절"}, {"key": "20260802", "date": "2026년 8월 2일", "title": "내가 너를 씻어주지 아니하면", "ref": "요한복음 13장 3-10절"}, {"key": "20260726", "date": "2026년 7월 26일", "title": "우리의 하루는 무엇을 향해 있습니까", "ref": "요한복음 12장 47-50절"}, {"key": "20260719", "date": "2026년 7월 19일", "title": "어둠에 머물지 않게 하시려고", "ref": "요한복음 12장 44-46절"}, {"key": "20260712", "date": "2026년 7월 12일", "title": "더욱 사랑해야 합니다", "ref": "데살로니가전서 4장 9-10절"}, {"key": "20260705", "date": "2026년 7월 5일", "title": "사랑은 숨겨질 수 없습니다", "ref": "요한복음 12장 37-43절"}, {"key": "20260621", "date": "2026년 6월 21일", "title": "깨달음이 아니라 전투입니다", "ref": "요한복음 12장 30-33절"}, {"key": "20260614", "date": "2026년 6월 14일", "title": "부스러기 순종은 없습니다", "ref": "요한복음 12장 27-33절 (중심 말씀 27-28절)"}, {"key": "20260607", "date": "2026년 6월 7일", "title": "다시 배우는 사랑", "ref": "요한복음 12장 20-26절"}, {"key": "20260531", "date": "2026년 5월 31일", "title": "우리의 경계를 넘어서", "ref": "에베소서 2장 13-18절"}, {"key": "20260524", "date": "2026년 5월 24일", "title": "평화의 증인들이 되라", "ref": "요한복음 12장 12-19절"}, {"key": "20260517", "date": "2026년 5월 17일", "title": "다른 시선으로 사는 사람들", "ref": "요한복음 12장 1-11절"}, {"key": "20260510", "date": "2026년 5월 10일", "title": "하나님 나라의 가정 윤리", "ref": "에베소서 6장 1-4절"}, {"key": "20260503", "date": "2026년 5월 3일", "title": "사람의 최악이 하나님의 최선이 되다", "ref": "요한복음 11장 45-57절"}, {"key": "20260426", "date": "2026년 4월 26일", "title": "진리 앞에서 계산하는 사람들", "ref": "요한복음 11장 45-57절"}, {"key": "20260419", "date": "2026년 4월 19일", "title": "그들의 믿음을 보시고", "ref": "본문 : 마가복음 2장 1-5절"}, {"key": "20260412", "date": "2026년 4월 12일", "title": "우리 대신 무덤 앞에 서신 주님", "ref": "본문 : 요한복음 11장 38-44절"}, {"key": "20260405", "date": "2026년 4월 5일", "title": "불안의 시대, 영혼의 닻을 내리라", "ref": "열왕기상 18장 1-6절"}, {"key": "20260329", "date": "2026년 3월 29일", "title": "우리의 고통 속으로 오시는 하나님", "ref": "요한복음 11장 28-37절"}, {"key": "20260322", "date": "2026년 3월 22일", "title": "부활이 내게 찾아오다", "ref": "요한복음 11장 17-27절 | 날짜: 2026년 3월 22일 (주일예배)"}, {"key": "20260315", "date": "2026년 3월 15일", "title": "사랑하시기에 기다리시는 주님", "ref": "요한복음 11장 1-16절  |  날짜: 2026년 3월 15일 (주일예배)"}, {"key": "20260308", "date": "2026년 3월 8일", "title": "그 일들이라도 믿으라", "ref": "요한복음 10장 31-39절"}, {"key": "20260301", "date": "2026년 3월 1일", "title": "누구의 음성을 듣고 계십니까?", "ref": "요한복음 10장 22-30절"}, {"key": "20260222", "date": "2026년 2월 22일", "title": "울타리 너머, 한 무리", "ref": "요한복음 10장 16-18절"}, {"key": "20260215", "date": "2026년 2월 15일", "title": "삯꾼의 세계와 목자의 세계", "ref": "요한복음 10:12-15 | 날짜: 2026년 2월 15일 (주일예배)"}, {"key": "20260208", "date": "2026년 2월 8일", "title": "나의 문이 되어 주신 주님", "ref": "요한복음 10장 7-11절"}, {"key": "20260201", "date": "2026년 2월 1일", "title": "버림이 아니라 부르심입니다", "ref": "요한복음 10장 1-6절"}, {"key": "20260118", "date": "2026년 1월 18일", "title": "빛 안에서 누리는 풍성한 삶", "ref": "요한복음 9장 1-5절"}, {"key": "20260111", "date": "2026년 1월 11일", "title": "내가 아직 죄인 되었을 때에", "ref": "요하복음 8장 37-47절"}, {"key": "20260101", "date": "2026년 1월 1일", "title": "세상 속으로 담대히 나아가는 한 해", "ref": "마태복음 28장 18-20절"}, {"key": "20251228", "date": "2025년 12월 28일", "title": "진짜 자유를 누리라!", "ref": "요한복음 8장 31-36절"}, {"key": "20251225", "date": "2025년 12월 25일", "title": "예수, 우리들에게 주신 표징", "ref": "누가복음 2장 8-14절"}, {"key": "20251221", "date": "2025년 12월 21일", "title": "눈을 가린 안대를 벗기다", "ref": "요한복음 8장 21-30절"}, {"key": "20251214", "date": "2025년 12월 14일", "title": "나의 얼굴을 살피시는 하나님", "ref": "요한복음 8장 12-20절"}, {"key": "20251207", "date": "2025년 12월 7일", "title": "용서받은 사람, 용서하는 사람", "ref": "요한복음 8장 1-11절"}, {"key": "20251130", "date": "2025년 11월 30일", "title": "정말 순종하고 싶으십니까?", "ref": "요한복음 7장 14-24절"}]}</script>
 <script>
 /* 주보 노트쓰기. 설정은 note/config.json, 화면에 넣는 일은 build.py가 한다.
@@ -7017,7 +7122,9 @@ if (invited) store.set("jubo-note-on", "1");
 if (CFG.pilot && !invited && store.get("jubo-note-on") !== "1") return;
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-let user = null, member = null, notes = [], drafts = {}, state = "loading";
+const READ = window.juboRead;   // 새벽말씀동행 화면(read/read.js). 없으면 묵상 기능도 없고, 노트는 전과 같다
+let user = null, member = null, notes = [], meds = [], medOn = !!READ, drafts = {}, state = "loading";
+const TITLE = READ ? "내 노트" : "내 설교노트", all = () => [...notes, ...meds];
 try { drafts = JSON.parse(store.get("jubo-note-drafts") || "{}"); } catch (e) {}
 const put = () => store.set("jubo-note-drafts", JSON.stringify(drafts));
 const myDrafts = () => Object.entries(drafts).filter(([, d]) => !d.who || d.who === user?.id).sort((a, b) => b[1].at - a[1].at);
@@ -7064,7 +7171,7 @@ function paint() {
     if (ib) $("summary .ol", ib.parentElement)?.append(el("span", { className: "badge", textContent: `내 노트 ${ns.length}개` }));
     if (box.matches(".past")) $("summary .chev", box)?.before(el("span", { className: "badge", textContent: `내 노트 ${ns.length}개` }));
   }));
-  head(); if (onBook()) book();
+  med(); head(); if (onBook()) book();
 }
 function card(n, p) {
   return el(p?.tagName === "LI" ? "li" : "div", { className: "nb" }, el("p", { className: "txt", textContent: n.body }),
@@ -7079,18 +7186,19 @@ const ready = (() => { let p; return () => p ||= new Promise((ok, no) => {
   s.onerror = () => { p = null; s.remove(); no(new Error("network")); }; document.head.append(s);
 }); })();
 async function load() {
-  if (!user) { member = null; notes = []; state = "ready"; return; }
+  if (!user) { member = null; notes = []; meds = []; state = "ready"; return; }
   const m = await db.from("members").select("*").eq("id", user.id).maybeSingle(); if (m.error) throw m.error; member = m.data;
-  notes = [];
-  if (member) for (let from = 0; ; from += 500) { const r = await db.from("notes").select("*").order("created_at").order("id").range(from, from + 499); if (r.error) throw r.error; notes.push(...r.data); if (r.data.length < 500) break; }
+  const pull = async t => { const out = []; for (let from = 0; ; from += 500) { const r = await db.from(t).select("*").order("created_at").order("id").range(from, from + 499); if (r.error) throw r.error; out.push(...r.data); if (r.data.length < 500) return out; } };
+  notes = member ? await pull("notes") : []; meds = [];
+  if (member && READ) try { meds = await pull("devotions"); medOn = true; } catch (e) { if (!/^(42P01|PGRST205)$/.test(e.code || "")) throw e; medOn = false; }   // 묵상 자리를 아직 만들지 않은 저장소에서도 노트는 그대로 쓴다
   state = "ready";
 }
 const why = e => e?.message === "session" ? "로그인이 풀렸습니다. 다시 로그인해 주세요. 쓰신 글은 이 휴대폰에 남아 있습니다." : "지금 저장소에 연결되지 않습니다. 쓰신 글은 이 휴대폰에 남아 있으니, 잠시 뒤에 다시 저장해 주세요.";
 
 /* ---------- 노트 쓰는 칸 + 임시 저장 ---------- */
-function editor({ label, value, dkey, meta, onSave, onClose, tag = "div" }) {
+function editor({ label, value, dkey, meta, onSave, onClose, tag = "div", hint = "깨닫게 된 것, 생각하게 된 것을 적어 보세요.", fixed }) {
   const id = "memo-" + uid(), saved = drafts[dkey] && (!drafts[dkey].who || drafts[dkey].who === user?.id) ? drafts[dkey] : null;
-  const ta = el("textarea", { id, value: saved ? saved.body : value, maxLength: 5000, placeholder: "깨닫게 된 것, 생각하게 된 것을 적어 보세요." });
+  const ta = el("textarea", { id, value: saved ? saved.body : value, maxLength: 5000, placeholder: hint });
   const st = el("p", { className: "st", textContent: saved ? "쓰시던 글을 다시 불러왔습니다." : "" }); st.setAttribute("role", "status");
   const keep = () => { if (ta.value.trim() && ta.value !== value) drafts[dkey] = { ...meta, who: user?.id || null, body: ta.value, at: Date.now() }; else delete drafts[dkey]; return put(); };
   ta.oninput = () => { st.textContent = keep() ? "쓰는 중인 글을 이 휴대폰에 임시로 저장했습니다." : "이 화면에서는 임시 저장이 되지 않습니다. 다 쓰신 뒤 바로 저장해 주세요."; };
@@ -7100,18 +7208,19 @@ function editor({ label, value, dkey, meta, onSave, onClose, tag = "div" }) {
     try { await onSave(v); } catch (e) { st.textContent = why(e); }
     go.disabled = false; go.textContent = "저장";
   });
-  const box = el(tag, { className: "memo" }, el("label", { htmlFor: id, textContent: label }), ta, st, el("div", { className: "two" },
-    btn("닫기", "big alt", () => { box.remove(); onClose?.(); if (drafts[dkey]) toast("쓰시던 글은 남아 있습니다"); head(); }), go));
+  const box = el(tag, { className: "memo" }, el("label", { htmlFor: id, textContent: label }), ta, st, el("div", { className: "two" }, ...[
+    fixed ? null : btn("닫기", "big alt", () => { box.remove(); onClose?.(); if (drafts[dkey]) toast("쓰시던 글은 남아 있습니다"); head(); }), go].filter(Boolean)));
   box.onclick = e => e.stopPropagation(); box.onkeydown = e => e.stopPropagation();
   return box;
 }
 const closeOpen = () => { $$(".memo").forEach(m => m.remove()); $$(".on-edit").forEach(p => p.classList.remove("on-edit")); $$(".nb[hidden],.hold[hidden]").forEach(n => n.hidden = false); };
+const tableOf = n => n.day ? "devotions" : "notes", word_ = n => n.day ? "묵상을" : "노트를";
 const keyOf = (week, para) => week + "|" + norm(para).slice(0, 80);
 async function saveNew(dkey, row) {   // 같은 노트가 두 번 저장되지 않게 번호를 임시 글에 붙여 둔다
   const d = drafts[dkey]; const id = d?.id || uid(); if (d) { d.id = id; put(); }
-  const r = await db.from("notes").insert({ id, ...row }).select().single();
-  if (r.error?.code === "23505") await load(); else if (r.error) throw r.error; else notes.push(r.data);
-  delete drafts[dkey]; put(); closeOpen(); paint(); toast("노트를 저장했습니다");
+  const r = await db.from(tableOf(row)).insert({ id, ...row }).select().single();
+  if (r.error?.code === "23505") await load(); else if (r.error) throw r.error; else (row.day ? meds : notes).push(r.data);
+  delete drafts[dkey]; put(); closeOpen(); paint(); toast(word_(row) + " 저장했습니다");
 }
 function openMemo(p) {
   if (p.classList.contains("on-edit")) { $(".memo textarea")?.focus(); return; }
@@ -7128,16 +7237,16 @@ function openMemo(p) {
 }
 function editNote(n, host) {
   closeOpen(); const dkey = "edit|" + n.id;
-  const m = editor({ label: "노트 고치기", value: n.body, dkey, meta: { week: n.week, para: n.para, idx: n.idx, note: n.id }, tag: host.tagName === "LI" ? "li" : "div", onClose: () => { host.hidden = false; },
-    onSave: async body => { const r = await db.from("notes").update({ body }).eq("id", n.id).select(); if (r.error) throw r.error; if (!r.data.length) throw new Error("session"); Object.assign(n, r.data[0]); delete drafts[dkey]; put(); closeOpen(); paint(); toast("고친 내용을 저장했습니다"); } });
+  const m = editor({ label: n.day ? "묵상 고치기" : "노트 고치기", value: n.body, dkey, meta: n.day ? { med: n.day, note: n.id } : { week: n.week, para: n.para, idx: n.idx, note: n.id }, tag: host.tagName === "LI" ? "li" : "div", onClose: () => { host.hidden = false; },
+    onSave: async body => { const r = await db.from(tableOf(n)).update({ body }).eq("id", n.id).select(); if (r.error) throw r.error; if (!r.data.length) throw new Error("session"); Object.assign(n, r.data[0]); delete drafts[dkey]; put(); closeOpen(); paint(); toast("고친 내용을 저장했습니다"); } });
   host.hidden = true; host.after(m); $("textarea", m).focus({ preventScroll: true }); m.scrollIntoView({ block: "center" });
 }
 function askDelete(n) {
   const er = err();
-  show(el("div", { className: "stack" }, el("h2", { textContent: "이 노트를 지울까요?" }), el("p", { className: "q", textContent: n.body.slice(0, 120) }), el("p", { className: "hint", textContent: "지운 노트는 되돌릴 수 없습니다." }), er,
+  show(el("div", { className: "stack" }, el("h2", { textContent: n.day ? "이 묵상을 지울까요?" : "이 노트를 지울까요?" }), el("p", { className: "q", textContent: n.body.slice(0, 120) }), el("p", { className: "hint", textContent: "지우면 되돌릴 수 없습니다." }), er,
     el("div", { className: "two" }, btn("그대로 두기", "big alt", hide), btn("지우기", "big red", async () => {
-      const r = await db.from("notes").delete().eq("id", n.id).select("id"); if (r.error || !r.data.length) { er.textContent = "지우지 못했습니다. 잠시 뒤에 다시 해 주세요."; return; }
-      notes = notes.filter(x => x !== n); delete drafts["edit|" + n.id]; put(); hide(); paint(); toast("노트를 지웠습니다"); }))));
+      const r = await db.from(tableOf(n)).delete().eq("id", n.id).select("id"); if (r.error || !r.data.length) { er.textContent = "지우지 못했습니다. 잠시 뒤에 다시 해 주세요."; return; }
+      notes = notes.filter(x => x !== n); meds = meds.filter(x => x !== n); delete drafts["edit|" + n.id]; put(); hide(); paint(); toast(word_(n) + " 지웠습니다"); }))));
 }
 document.addEventListener("click", e => {
   if (e.target.closest?.("a,button,summary,.nb,.memo,.howto")) return;
@@ -7147,17 +7256,39 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("noteable")) { e.preventDefault(); openMemo(e.target); } });
 document.addEventListener("toggle", e => { const b = e.target.open && e.target.closest?.("[data-week]"); if (b) scan(b); }, true);
 
+/* ---------- 새벽말씀동행: 나의 묵상 ---------- */
+let shut = "";   // 쓰던 글을 두고 닫은 날
+function med() {
+  const slot = $("#med"), d = READ?.cur; if (!slot || !d) return;
+  if (!medOn) { slot.replaceChildren(); return; }
+  if (slot.dataset.day === d.key && $(".memo textarea", slot) === document.activeElement) return;   // 쓰시는 중에는 건드리지 않는다
+  slot.dataset.day = d.key; const dkey = "day|" + d.key, row = { day: d.key, read: d.read, theme: d.theme };
+  const mine = meds.filter(m => m.day === d.key).sort((a, b) => a.created_at < b.created_at ? -1 : 1);
+  const write = focus => { const m = editor({ label: d.ask, value: "", dkey, meta: { med: d.key, read: d.read, theme: d.theme }, hint: "짧게 한두 줄만 적어도 좋습니다.", fixed: !mine.length, onClose: () => { shut = d.key; med(); },
+    onSave: async body => {
+      await ready(); if (member) return saveNew(dkey, { ...row, body });
+      store.set("jubo-note-save", dkey); user ? profile() : login("묵상을 저장하려면 로그인이 필요합니다. 쓰신 글은 그대로 남아 있습니다.");
+    } }); if (focus) setTimeout(() => $("textarea", m).focus(), 0); return m; };
+  const box = el("div", { className: "dbox" }, el("h3", { textContent: "나의 묵상" }), ...mine.map(n => { const c = card(n, null); c.dataset.id = n.id; return c; }));
+  const left = drafts[dkey] && (!drafts[dkey].who || drafts[dkey].who === user?.id);
+  if (!mine.length || left && shut !== d.key) box.append(write());
+  else { const b = btn(left ? "이어 쓰기" : "더 쓰기", "lnk", () => { shut = ""; closeOpen(); b.replaceWith(write(true)); }); box.append(b); }
+  box.append(el("p", { className: "m", textContent: member ? "본인만 볼 수 있습니다." : "로그인하면 저장할 수 있고, 본인만 봅니다." }), el("a", { className: "pill", href: "#notes-d", textContent: "내 묵상 모아 보기", style: "justify-content:center" }));
+  slot.replaceChildren(box);
+}
+document.addEventListener("jubo-day", () => { med(); head(); });
+
 /* ---------- 맨 위: 로그인 단추, 쓰던 노트 이어 쓰기 ---------- */
 const wrap = $(".wrap"), acct = el("div", { className: "acct" }), bar = el("div", { className: "resume", hidden: true });
 wrap.prepend(acct); $(".mast").after(bar);
 function head() {
   acct.replaceChildren();
-  if (member) acct.append(btn(member.name + "님", "pill", account), el("a", { className: "pill fill", href: "#notes", textContent: "내 설교노트" }));
+  if (member) acct.append(btn(member.name + "님", "pill", account), el("a", { className: "pill fill", href: READ && (READ.cur && !$("#dawnview").hidden || kind() === "d") ? "#notes-d" : "#notes", textContent: TITLE }));
   else if (user && state === "ready") acct.append(btn("가입 마치기", "pill fill", profile));
   else acct.append(btn("로그인", "pill fill", () => login()));
-  const d = myDrafts().find(([, x]) => !x.note || notes.some(n => n.id === x.note))?.[1];
-  bar.replaceChildren(); bar.hidden = !d || !!$(".memo");
-  if (d) bar.append(el("p", {}, el("b", { textContent: "쓰시던 노트가 있습니다. " }), `“${d.body.slice(0, 24)}${d.body.length > 24 ? "…" : ""}”`), btn("이어 쓰기", "pill fill", () => resume(d)));
+  const d = myDrafts().find(([, x]) => (!x.med || medOn) && (!x.note || all().some(n => n.id === x.note)))?.[1];
+  bar.replaceChildren(); bar.hidden = !d || $$(".memo").some(m => m.offsetParent);
+  if (d) bar.append(el("p", {}, el("b", { textContent: d.med ? "쓰시던 묵상이 있습니다. " : "쓰시던 노트가 있습니다. " }), `“${d.body.slice(0, 24)}${d.body.length > 24 ? "…" : ""}”`), btn("이어 쓰기", "pill fill", () => resume(d)));
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function goPara(week, para, idx) {
@@ -7168,6 +7299,11 @@ async function goPara(week, para, idx) {
   await wait(40); t.scrollIntoView({ block: p ? "center" : "start" }); return p;
 }
 async function resume(d) {
+  if (d.med) {
+    shut = ""; location.hash = "d" + d.med; for (let i = 0; i < 60 && READ.cur?.key !== d.med; i++) await wait(100);
+    med(); const n = d.note && meds.find(x => x.id === d.note), h = n && $(`#med [data-id="${n.id}"]`); if (h) return editNote(n, h);
+    const t = $("#med textarea"); if (t) { t.scrollIntoView({ block: "center" }); t.focus({ preventScroll: true }); } return;
+  }
   if (d.note) { location.hash = "notes"; await wait(120); const n = notes.find(x => x.id === d.note), h = $(`[data-id="${d.note}"] .hold`); if (h) editNote(n, h); return; }
   const p = await goPara(d.week, d.para, d.idx);
   if (!p) return toast("쓰시던 문단이 유인물에서 바뀌었습니다");
@@ -7186,7 +7322,7 @@ function login(text) {
     try { await ready(); const h = location.hash.slice(1); store.set("jubo-note-back", /^[A-Za-z0-9_-]*$/.test(h) ? h : ""); const r = await db.auth.signInWithOAuth({ provider: "custom:kakao", options: { redirectTo: CFG.home } }); if (r.error) throw r.error; setTimeout(() => { go.disabled = false; }, 5000); }
     catch (e) { er.textContent = "카카오 로그인을 열지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."; go.disabled = false; }
   });
-  show(el("div", { className: "stack" }, el("h2", { textContent: "로그인" }), el("p", { textContent: text || "로그인하면 설교를 읽으며 노트를 쓰고, 나중에 모아 볼 수 있습니다." }), go, er,
+  show(el("div", { className: "stack" }, el("h2", { textContent: "로그인" }), el("p", { textContent: text || "로그인하면 설교노트와 묵상을 쓰고, 나중에 모아 볼 수 있습니다." }), go, er,
     el("p", { className: "hint", textContent: "처음이시면 가입까지 이어집니다. 주보는 로그인하지 않아도 볼 수 있습니다." }), btn("닫기", "lnk", hide)));
 }
 function agree(id, title, rows) {
@@ -7196,13 +7332,13 @@ function agree(id, title, rows) {
 function profile() {
   const name = el("input", { id: "nm", maxLength: 20, autocomplete: "name" }), num = (id, max, unit) => { const i = el("input", { id, inputMode: "numeric", maxLength: max, autocomplete: "off" }); i.oninput = () => { i.value = i.value.replace(/\D/g, ""); if (i.value.length === max) ({ by: $("#bm"), bm: $("#bd") })[id]?.focus(); }; return el("label", {}, i, unit); };
   const seg = (v, on) => el("label", {}, el("input", { type: "radio", name: "cal", value: v, checked: on }), el("span", { textContent: v }));
-  const er = err(), ask = ["문의", CFG.contact], where = ["보관하는 곳", "Supabase(미국 회사)의 서울 서버. 저장 일을 맡깁니다."], no = ["동의하지 않으면", "노트는 저장할 수 없지만, 주보는 그대로 볼 수 있습니다."];
+  const er = err(), ask = ["문의", CFG.contact], where = ["보관하는 곳", "Supabase(미국 회사)의 서울 서버. 담임목사의 컴퓨터와 외장하드에도 백업합니다."], keep = ["보관 기간", "탈퇴할 때까지. 탈퇴하면 서버에서 바로 지우고, 백업에서는 다음 백업 때 지웁니다."], no = ["동의하지 않으면", "글을 저장할 수 없지만, 주보는 그대로 볼 수 있습니다."];
   const go = el("button", { className: "big", textContent: "시작하기" });
   const f = el("form", { noValidate: true }, el("h2", { textContent: "처음 오셨네요" }), el("p", { className: "hint", textContent: "카카오 로그인을 마쳤습니다. 아래만 적으시면 됩니다." }),
     el("div", { className: "field" }, el("label", { htmlFor: "nm", textContent: "이름" }), name),
     el("fieldset", { className: "field" }, el("legend", { textContent: "생년월일" }), el("div", { className: "seg" }, seg("양력", true), seg("음력", false)), el("div", { className: "ymd" }, num("by", 4, "년"), num("bm", 2, "월"), num("bd", 2, "일"))),
-    agree("ag1", "개인정보를 모으고 쓰는 데 동의합니다", [["받는 이유", "본인 확인과 교인 돌봄"], ["받는 것", "이름, 생년월일, 카카오 회원 번호와 닉네임"], ["보는 사람", "담임목사"], ["보관 기간", "탈퇴할 때까지. 탈퇴하면 바로 지웁니다."], where, no, ask]),
-    agree("ag2", "신앙에 관한 기록을 보관하는 데 동의합니다", [["받는 이유", "내가 쓴 노트를 보관하고 다시 보여 주기 위해"], ["받는 것", "주보를 읽으며 쓴 노트"], ["보는 사람", "본인. 관리자(담임목사)는 고장을 고쳐야 할 때만 볼 수 있습니다."], ["보관 기간", "지우거나 탈퇴할 때까지"], where, no, ask]),
+    agree("ag1", "개인정보를 모으고 쓰는 데 동의합니다", [["받는 이유", "본인 확인과 교인 돌봄"], ["받는 것", "이름, 생년월일, 카카오 회원 번호와 닉네임"], ["보는 사람", "담임목사"], keep, where, no, ask]),
+    agree("ag2", "신앙에 관한 기록을 보관하는 데 동의합니다", [["받는 이유", "내가 쓴 글을 보관하고 다시 보여 주기 위해"], ["받는 것", READ ? "주보를 읽으며 쓴 노트와 성경읽기 묵상" : "주보를 읽으며 쓴 노트"], ["보는 사람", "본인. 관리자(담임목사)는 고장을 고쳐야 할 때만 볼 수 있습니다."], ["보관 기간", "지우거나 탈퇴할 때까지. 서버에서 바로 지우고, 백업에서는 다음 백업 때 지웁니다."], where, no, ask]),
     er, go, btn("가입하지 않기", "lnk", async () => { hide(); await logout("가입하지 않고 나왔습니다"); }));
   f.onsubmit = async e => {
     e.preventDefault();
@@ -7225,35 +7361,65 @@ function profile() {
 }
 async function finishSave() {   // 로그인 전에 저장을 누른 글을 마저 저장한다
   const k = store.get("jubo-note-save"), d = k && drafts[k]; store.set("jubo-note-save", ""); if (!d || !member) return;
+  if (d.med) { try { await saveNew(k, { day: d.med, read: d.read, theme: d.theme, body: d.body.trim() }); if (location.hash !== "#dawn") location.hash = "d" + d.med; } catch (e) { toast(why(e)); } return; }
   try { await saveNew(k, { week: d.week, para: d.para, idx: d.idx, body: d.body.trim() }); await goPara(d.week, d.para, d.idx); } catch (e) { toast(why(e)); }
 }
-async function logout(msg) { try { await db?.auth.signOut({ scope: "local" }); } catch (e) {} user = member = null; notes = []; hide(); closeOpen(); if (onBook()) location.hash = "home"; paint(); toast(msg); }
+async function logout(msg) { try { await db?.auth.signOut({ scope: "local" }); } catch (e) {} user = member = null; notes = []; meds = []; hide(); closeOpen(); if (onBook()) location.hash = "home"; paint(); toast(msg); }
 function account() {
   const m = member;
-  show(el("div", { className: "stack" }, el("h2", { textContent: m.name + "님" }), el("div", { className: "me" }, el("p", { textContent: `생년월일: ${m.birth_y}년 ${m.birth_m}월 ${m.birth_d}일 (${m.calendar})` }), el("p", { textContent: "로그인: 카카오" }), el("p", { textContent: `저장한 노트: ${notes.length}개` }), el("p", { textContent: "문의: " + CFG.contact })),
-    btn("내 설교노트 보기", "big", () => { hide(); location.hash = "notes"; }), btn("로그아웃", "big alt", () => logout("로그아웃했습니다")), btn("탈퇴하기", "lnk red", leave), btn("닫기", "lnk", hide)));
+  show(el("div", { className: "stack" }, el("h2", { textContent: m.name + "님" }), el("div", { className: "me" }, el("p", { textContent: `생년월일: ${m.birth_y}년 ${m.birth_m}월 ${m.birth_d}일 (${m.calendar})` }), el("p", { textContent: "로그인: 카카오" }), el("p", { textContent: `저장한 설교노트: ${notes.length}개` }), READ && medOn ? el("p", { textContent: `저장한 묵상: ${meds.length}개` }) : null, el("p", { textContent: "문의: " + CFG.contact })),
+    btn(TITLE + " 보기", "big", () => { hide(); location.hash = "notes"; }), btn("로그아웃", "big alt", () => logout("로그아웃했습니다")), btn("탈퇴하기", "lnk red", leave), btn("닫기", "lnk", hide)));
 }
 function leave() {
-  const k = notes.length, er = err();
+  const k = all().length, er = err();
   const out = btn("모두 지우고 탈퇴", "big red", async () => {
     out.disabled = true; const r = await db.rpc("leave_church_notes");
     if (r.error) { er.textContent = "탈퇴하지 못했습니다. 잠시 뒤에 다시 눌러 주세요."; out.disabled = false; return; }
     myDrafts().forEach(([key]) => delete drafts[key]); put(); await logout("탈퇴했습니다. 기록을 모두 지웠습니다");
   });
-  show(el("div", { className: "stack" }, el("h2", { textContent: "탈퇴하시겠습니까?" }), el("p", { textContent: k ? `저장한 노트 ${k}개와 가입할 때 적은 내용이 모두 지워지고, 되돌릴 수 없습니다. 먼저 내려받으시겠어요?` : "가입할 때 적은 내용이 모두 지워지고, 되돌릴 수 없습니다." }),
-    k ? btn("노트 먼저 내려받기", "big", save) : null, btn("탈퇴하지 않기", "big alt", hide), out, er));
+  show(el("div", { className: "stack" }, el("h2", { textContent: "탈퇴하시겠습니까?" }), el("p", { textContent: k ? `저장한 글 ${k}개와 가입할 때 적은 내용이 모두 지워지고, 되돌릴 수 없습니다. 먼저 내려받으시겠어요?` : "가입할 때 적은 내용이 모두 지워지고, 되돌릴 수 없습니다." }),
+    k ? btn("먼저 내려받기", "big", save) : null, btn("탈퇴하지 않기", "big alt", hide), out, er));
 }
 
 /* ---------- 내 설교노트 ---------- */
 const info = w => CFG.weeks.find(x => x.key === w) || { key: w, date: `${w.slice(0, 4)}년 ${+w.slice(4, 6)}월 ${+w.slice(6)}일`, title: "지난 주보", ref: "" };
-const onBook = () => location.hash === "#notes", view = $("#notes"), list = $("#note-list");
-let word = "", newest = true;
+const onBook = () => /^#notes(-d)?$/.test(location.hash), kind = () => READ && medOn && location.hash === "#notes-d" ? "d" : "s", view = $("#notes"), list = $("#note-list");
+let word = "", newest = true, shown = "";
+/* 묵상 찾기: 내가 쓴 말, 주제, 본문. "요한복음 17장"이나 "요 17"은 그 장을 읽은 날을 찾는다(시편 83-84장처럼 묶인 날도) */
+const chaptersOf = read => read.split(/,\s(?=[가-힣])/).flatMap(p => { const m = /^(\S+)\s(.*)$/.exec(p); if (!m) return []; const r = m[2].replace(/\s?\d+(-\d+)?절/g, "").replace(/[장편]/g, ""); return r.split(",").flatMap(x => { const [a, b = a] = x.split("-").map(Number), out = []; for (let i = a; i <= b; i++) out.push(m[1] + " " + i); return out; }); });
+function medHit(n, w) {
+  if (!w) return true;
+  const m = /^([가-힣]+)\s*(\d+)\s*[장편]?$/.exec(w), book = m && (READ.books[m[1]] || (Object.values(READ.books).includes(m[1]) ? m[1] : ""));
+  if (book) return chaptersOf(n.read).includes(book + " " + +m[2]) || n.body.includes(w);
+  return [n.body, n.theme, n.read, READ.label(n.day)].some(t => t.includes(w));
+}
+const medGroups = w => { const g = {}; meds.filter(n => medHit(n, w)).forEach(n => (g[n.day.slice(0, 6)] ||= []).push(n)); const c = (a, b) => (a.day + a.created_at < b.day + b.created_at ? -1 : 1) * (newest ? -1 : 1); return Object.keys(g).sort((a, b) => newest ? b - a : a - b).map(k => [`${+k.slice(0, 4)}년 ${+k.slice(4)}월`, g[k].sort(c)]); };
 const groups = w => { const g = {}; notes.filter(n => !w || (n.body + n.para + info(n.week).title).includes(w)).forEach(n => (g[n.week] ||= []).push(n)); return Object.keys(g).sort((a, b) => newest ? b - a : a - b).map(k => [info(k), g[k].sort((a, b) => a.idx - b.idx || (a.created_at < b.created_at ? -1 : 1))]); };
 function book() {
-  list.replaceChildren(); $("#note-tools").hidden = !notes.length; const sum = $("#note-sum");
+  const k = kind(), mine = k === "d" ? meds : notes; if (shown !== k) { shown = k; word = $("#note-find").value = ""; }
+  $("#note-title").textContent = TITLE; const seg = $("#note-seg"); seg.hidden = !(READ && medOn); $$("a", seg).forEach((a, i) => (k === "d") === !!i ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $("#note-find").placeholder = k === "d" ? "묵상에서 찾기 (예: 감사, 요 17)" : "노트에서 찾기"; $("#note-find").setAttribute("aria-label", k === "d" ? "묵상에서 찾기" : "노트에서 찾기");
+  $("#note-sort").textContent = newest ? (k === "d" ? "오래된 묵상부터 보기" : "오래된 설교부터 보기") : (k === "d" ? "최근 묵상부터 보기" : "최근 설교부터 보기");
+  list.replaceChildren(); $("#note-tools").hidden = !mine.length; const sum = $("#note-sum");
   if (state === "loading") { sum.textContent = "노트를 불러오고 있습니다."; return; }
-  if (state === "error") { sum.textContent = "지금 저장소에 연결되지 않습니다. 쓰신 노트는 지워지지 않았습니다."; list.append(btn("다시 불러오기", "big", start)); return; }
-  if (!member) { sum.textContent = "로그인하면 그동안 쓴 노트를 볼 수 있습니다."; list.append(btn(user ? "가입 마치기" : "로그인", "big", () => user ? profile() : login())); return; }
+  if (state === "error") { sum.textContent = "지금 저장소에 연결되지 않습니다. 쓰신 글은 지워지지 않았습니다."; list.append(btn("다시 불러오기", "big", start)); return; }
+  if (!member) { sum.textContent = k === "d" ? "로그인하면 그동안 쓴 묵상을 볼 수 있습니다." : "로그인하면 그동안 쓴 노트를 볼 수 있습니다."; list.append(btn(user ? "가입 마치기" : "로그인", "big", () => user ? profile() : login())); return; }
+  if (k === "d") {
+    sum.textContent = meds.length ? `${member.name}님이 ${new Set(meds.map(n => n.day)).size}일 동안 쓴 묵상 ${meds.length}개` : "아직 쓴 묵상이 없습니다. 새벽말씀동행에서 그날의 말씀을 읽고 쓸 수 있습니다.";
+    if (!meds.length) { list.append(btn("오늘 말씀 읽기", "big", () => { location.hash = "dawn"; })); return; }
+    const gs = medGroups(word); if (!gs.length) list.append(el("p", { className: "empty", textContent: "찾는 말이 들어 있는 묵상이 없습니다." }));
+    gs.forEach(([t, ns]) => {
+      const s = el("section", { className: "week" }, el("header", {}, el("h3", { textContent: t })));
+      ns.forEach(n => {
+        const hold = el("div", { className: "hold" }, el("p", { className: "txt", textContent: n.body }));
+        const e = el("div", { className: "ent" }, el("div", {}, el("p", { className: "d", textContent: READ.label(n.day) }), el("p", { className: "r", textContent: n.read }), n.theme ? el("p", { className: "th", textContent: n.theme }) : null), hold,
+          el("div", { className: "row" }, el("a", { className: "lnk", href: "#d" + n.day, textContent: "그날 말씀 보기" }), btn("고치기", "lnk", () => editNote(n, hold)), btn("지우기", "lnk red", () => askDelete(n))));
+        e.dataset.id = n.id; s.append(e);
+      });
+      list.append(s);
+    });
+    return;
+  }
   sum.textContent = notes.length ? `${member.name}님이 설교 ${new Set(notes.map(n => n.week)).size}편에 쓴 노트 ${notes.length}개` : "아직 쓴 노트가 없습니다. 설교 문단을 누르면 노트를 쓸 수 있습니다.";
   if (!notes.length) { list.append(btn("이번 주 설교 읽기", "big", () => goPara(CUR))); return; }
   const gs = groups(word); if (!gs.length) list.append(el("p", { className: "empty", textContent: "찾는 말이 들어 있는 노트가 없습니다." }));
@@ -7269,18 +7435,18 @@ function book() {
   });
 }
 $("#note-find").oninput = e => { word = e.target.value.trim(); book(); };
-$("#note-sort").onclick = e => { newest = !newest; e.target.textContent = newest ? "오래된 설교부터 보기" : "최근 설교부터 보기"; book(); };
+$("#note-sort").onclick = e => { newest = !newest; book(); };
 $("#note-save").onclick = save;
 async function save() {
-  const x = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), gs = groups("");
+  const x = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), gs = groups(""), ms = medGroups("");
   if (/KAKAOTALK/i.test(navigator.userAgent)) {   // 카카오톡 안에서는 파일 받기가 막히는 일이 많아 복사를 권한다
-    const text = gs.map(([w, ns]) => `■ ${w.date} ${w.title} (${w.ref})\n\n` + ns.map(n => `“${n.para}”\n→ ${n.body}`).join("\n\n")).join("\n\n\n");
+    const text = gs.map(([w, ns]) => `■ ${w.date} ${w.title} (${w.ref})\n\n` + ns.map(n => `“${n.para}”\n→ ${n.body}`).join("\n\n")).concat(ms.length ? ["■ 말씀묵상\n\n" + ms.flatMap(([, ns]) => ns).map(n => `${READ.label(n.day)} (${n.read})\n→ ${n.body}`).join("\n\n")] : []).join("\n\n\n");
     show(el("div", { className: "stack" }, el("h2", { textContent: "노트 내려받기" }), el("p", { textContent: "카카오톡 안에서는 파일로 받지 못할 수 있습니다. 모두 복사해서 카카오톡 ‘나와의 채팅’이나 메모장에 붙여 넣으실 수 있습니다. 파일로 받으시려면 사파리나 크롬에서 주보를 열어 주세요." }),
       btn("모두 복사하기", "big", async () => { try { await navigator.clipboard.writeText(text); toast("복사했습니다"); hide(); } catch (e) { toast("복사하지 못했습니다"); } }), btn("닫기", "lnk", hide)));
     return;
   }
-  const data = `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>내 설교노트</title><style>body{font:18px/1.75 sans-serif;max-width:640px;margin:auto;padding:24px 18px;color:#1c2524}h2{margin:40px 0 0;font-size:24px}.r{color:#5a6866;margin:0 0 16px}blockquote{margin:20px 0 6px;padding-left:12px;border-left:3px solid #bbb;color:#5a6866;font-size:16px}.n{white-space:pre-wrap;margin:0}</style><h1>${x(member.name)}님의 설교노트</h1><p class="r">${day(Date.now())}에 내려받음</p>${gs.map(([w, ns]) => `<h2>${x(w.title)}</h2><p class="r">${x(w.date)} · ${x(w.ref)}</p>${ns.map(n => `<blockquote>${x(n.para)}</blockquote><p class="n">${x(n.body)}</p>`).join("")}`).join("")}</html>`;
-  const file = new File([data], "내 설교노트.html", { type: "text/html" });
+  const data = `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${TITLE}</title><style>body{font:18px/1.75 sans-serif;max-width:640px;margin:auto;padding:24px 18px;color:#1c2524}h2{margin:40px 0 0;font-size:24px}.r{color:#5a6866;margin:0 0 16px}blockquote{margin:20px 0 6px;padding-left:12px;border-left:3px solid #bbb;color:#5a6866;font-size:16px}.n{white-space:pre-wrap;margin:0}</style><h1>${x(member.name)}님의 ${READ ? "노트" : "설교노트"}</h1><p class="r">${day(Date.now())}에 내려받음</p>${gs.map(([w, ns]) => `<h2>${x(w.title)}</h2><p class="r">${x(w.date)} · ${x(w.ref)}</p>${ns.map(n => `<blockquote>${x(n.para)}</blockquote><p class="n">${x(n.body)}</p>`).join("")}`).join("")}${ms.length ? "<h1>말씀묵상</h1>" : ""}${ms.map(([t, ns]) => `<h2>${t}</h2>${ns.map(n => `<blockquote>${x(READ.label(n.day))} · ${x(n.read)}</blockquote><p class="n">${x(n.body)}</p>`).join("")}`).join("")}</html>`;
+  const file = new File([data], TITLE + ".html", { type: "text/html" });
   if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
   const u = URL.createObjectURL(file), a = el("a", { href: u, download: file.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); toast("노트 파일을 내려받습니다");
 }
