@@ -186,12 +186,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.6}
 .dnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .dnav a{min-height:44px;display:flex;align-items:center;padding:0 8px;font-weight:700;font-size:16px;color:var(--teal);text-decoration:none}.dnav a:last-child{justify-content:flex-end}
 .dnav input{font:inherit;font-size:16px;min-height:44px;width:150px;padding:4px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+button.dplay{font:inherit;border:0;width:100%;text-align:left;cursor:pointer}.dplay b{font-size:20px}.dvid{display:flex;flex-direction:column;gap:4px}.dvid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.dvid a{min-height:44px;display:grid;place-items:center;color:var(--teal);font-size:16px}
 .dplay{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--teal-soft);color:var(--ink);text-decoration:none}.dplay.col{flex-direction:column;align-items:stretch;gap:8px}.dplay audio{width:100%}
 .dplay i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--teal);display:grid;place-items:center}.dplay i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--surface);margin-left:4px}
 .dpic{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.dpic img{display:block;width:100%;height:auto}
 .dpic figcaption{padding:16px 18px;font-family:var(--display);font-size:23px;font-weight:700;line-height:1.4;word-break:keep-all}
 .dtheme{margin:0;padding:18px;border-radius:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-family:var(--display);font-size:23px;font-weight:700;line-height:1.4;word-break:keep-all}.dtheme span{display:block;font-family:var(--body);font-size:15px;color:var(--teal)}
-.d4{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.d4 li{padding:12px 0;border-top:1px solid var(--line);line-height:1.6}.d4 li:first-child{border:0;padding-top:0}.d4 li:last-child{padding-bottom:0}.d4 b{display:block;color:var(--teal);font-size:15px}
+.d4{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.d4 li{padding:12px 0;border-top:1px solid var(--line);line-height:1.6}.d4 li:first-child{border:0;padding-top:0}.d4 li:last-child{padding-bottom:0}.d4 b{display:block;color:var(--teal);font-size:16px}.d4 strong{display:block;font-family:var(--display);font-size:21px;line-height:1.4;margin:2px 0 4px}.d4 p{margin:0;font-size:18px;line-height:1.7}.d4 p+p{margin-top:8px}.d4 li{padding:18px 0}
 .dser{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .dser a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--teal-soft);color:var(--ink);text-decoration:none}
 .dser i{flex:none;width:36px;height:26px;border-radius:7px;background:#c4302b;display:grid;place-items:center}.dser i::after{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff;margin-left:2px}
@@ -291,6 +292,7 @@ dialog,.resume,.howto,.week,#nsum{word-break:keep-all}
 .nseg{display:flex;gap:8px}.nseg a{flex:1;display:grid;place-items:center;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;text-decoration:none}.nseg a[aria-current]{border-color:var(--teal);color:var(--teal)}.nseg a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .ent .th{font-family:var(--display);font-weight:700}
 #med .memo{margin:0;border-width:0;padding:0;border-radius:0}#med .nb{margin:0}
+.medask{margin:0;padding:12px 14px;border-radius:12px;background:var(--teal-soft);color:var(--ink);font-size:16px;line-height:1.6;word-break:keep-all}.medask b{display:block;color:var(--teal);font-size:15px}
 </style>
 <div class="backdrop" aria-hidden="true"></div>
 <div class="wrap">
@@ -7034,7 +7036,7 @@ dialog,.resume,.howto,.week,#nsum{word-break:keep-all}
 })();
 </script>
 
-<script type="application/json" id="read-config">{"pilot": true, "start": "20270101", "end": "20271231", "v": "d4c4adaa0d", "books": {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"}}</script>
+<script type="application/json" id="read-config">{"pilot": true, "start": "20270101", "end": "20271231", "v": "cd6785149b", "books": {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"}}</script>
 <script>
 /* 새벽말씀동행: 위쪽 탭과 날마다의 말씀 화면. 자료는 read/ 폴더에 있고 build.py가 달마다 한 파일로 묶는다.
    나의 묵상 칸은 note/notes.js가 #med 자리에 채운다(노트쓰기를 꺼도 말씀 화면은 그대로 보인다). */
@@ -7070,8 +7072,15 @@ function nav(k) {
 function sound(a) {
   if (!a) return null;
   if (/^https:\/\/|^read\//.test(a) && /\.(mp3|m4a)$/.test(a)) { const p = el("audio", { controls: true, preload: "none", src: a }); p.setAttribute("aria-label", "오늘 말씀 녹음"); return el("div", { className: "dplay col" }, el("b", { textContent: "오늘 말씀 듣기" }), p); }
-  return el("a", { className: "dplay", href: "https://www.youtube.com/watch?v=" + a, target: "_blank", rel: "noopener" }, el("i", { ariaHidden: "true" }), el("b", { textContent: "오늘 말씀 듣기" }));
+  // 누르면 이 자리에서 바로 재생된다. 들으면서 아래 그림을 볼 수 있다. 누르기 전에는 유튜브에 접속하지 않는다
+  const b = el("button", { type: "button", className: "dplay" }, el("i", { ariaHidden: "true" }), el("b", { textContent: "오늘 말씀 듣기" }));
+  b.onclick = () => {
+    const f = el("iframe", { src: `https://www.youtube-nocookie.com/embed/${a}?autoplay=1&playsinline=1&rel=0`, title: "오늘 말씀 녹음", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", referrerPolicy: "strict-origin-when-cross-origin" });
+    b.replaceWith(el("div", { className: "dvid" }, f, el("a", { href: "https://www.youtube.com/watch?v=" + a, target: "_blank", rel: "noopener", textContent: "소리가 안 나오면 유튜브에서 듣기" }))); f.focus();
+  };
+  return b;
 }
+const point = d => r => { const p = d.points[r], o = typeof p === "string" ? { text: [p] } : p; return el("li", {}, el("b", { textContent: r }), o.title ? el("strong", { textContent: o.title }) : null, ...[].concat(o.text).map(t => el("p", { textContent: t }))); };
 let want = "";
 async function draw(k) {
   want = k; const body = $("#day");
@@ -7082,17 +7091,17 @@ async function draw(k) {
   }
   if (want !== k) return;
   const n = Math.round((date(k) - date(R.start)) / 864e5) + 1, early = seoul() < R.start && k === R.start;
-  const theme = d.theme && (d.img ? el("figure", { className: "dpic" }, el("img", { src: d.img, alt: d.alt || "" }), el("figcaption", { textContent: d.theme })) : el("p", { className: "dtheme" }, el("span", { textContent: "오늘의 주제" }), d.theme));
+  const theme = d.theme && (d.img ? el("figure", { className: "dpic" }, el("img", { src: d.img, alt: d.alt || "" }), d.titled ? null : el("figcaption", { textContent: d.theme })) : el("p", { className: "dtheme" }, el("span", { textContent: "오늘의 주제" }), d.theme));
   const s = d.sermons || [];
   body.replaceChildren(...[
     el("div", { className: "dbox" }, el("div", {}, el("h2", { textContent: "새벽말씀동행" }), el("p", { className: "m", textContent: `${label(k)} · ${n}일째` })), early ? el("p", { className: "m", textContent: "1월 1일부터 시작합니다. 첫날 말씀을 미리 보실 수 있습니다." }) : null,
       el("p", { className: "dread", textContent: d.read.join(", ") }), sound(d.audio)),
     theme || null,
-    d.points ? el("div", { className: "dbox" }, el("ul", { className: "d4" }, ...d.read.map(r => el("li", {}, el("b", { textContent: r }), d.points[r] || "")))) : null,
+    d.points ? el("div", { className: "dbox" }, el("h3", { textContent: "말씀 한 줄" }), el("ul", { className: "d4" }, ...d.read.map(point(d)))) : null,
     s.length ? el("div", { className: "dbox" }, el("div", {}, el("h3", { textContent: "함께 들으면 좋은 새벽설교" }), el("p", { className: "m", textContent: "오늘 본문으로 전한 지난 설교입니다." })), list(s.slice(0, 2)), s.length > 2 ? el("details", {}, el("summary", { textContent: `${s.length - 2}편 더 보기` }), list(s.slice(2))) : null) : null,
     ].filter(Boolean));
   $("#dnav").replaceChildren(nav(k));
-  api.cur = { key: k, read: d.read.join(", "), theme: d.theme || "", ask: d.ask || "오늘 말씀에서 마음에 남은 것은 무엇인가요?" };
+  api.cur = { key: k, read: d.read.join(", "), theme: d.theme || "", ask: d.ask || "" };
   document.dispatchEvent(new Event("jubo-day"));
 }
 function route() {
@@ -7264,11 +7273,13 @@ function med() {
   if (slot.dataset.day === d.key && $(".memo textarea", slot) === document.activeElement) return;   // 쓰시는 중에는 건드리지 않는다
   slot.dataset.day = d.key; const dkey = "day|" + d.key, row = { day: d.key, read: d.read, theme: d.theme };
   const mine = meds.filter(m => m.day === d.key).sort((a, b) => a.created_at < b.created_at ? -1 : 1);
-  const write = focus => { const m = editor({ label: d.ask, value: "", dkey, meta: { med: d.key, read: d.read, theme: d.theme }, hint: "짧게 한두 줄만 적어도 좋습니다.", fixed: !mine.length, onClose: () => { shut = d.key; med(); },
+  const write = focus => { const m = editor({ label: "말씀을 읽고 마음에 남은 것을 자유롭게 적어 보세요.", value: "", dkey, meta: { med: d.key, read: d.read, theme: d.theme }, hint: "짧게 한두 줄만 적어도 좋습니다.", fixed: !mine.length, onClose: () => { shut = d.key; med(); },
     onSave: async body => {
       await ready(); if (member) return saveNew(dkey, { ...row, body });
       store.set("jubo-note-save", dkey); user ? profile() : login("묵상을 저장하려면 로그인이 필요합니다. 쓰신 글은 그대로 남아 있습니다.");
-    } }); if (focus) setTimeout(() => $("textarea", m).focus(), 0); return m; };
+    } });
+    if (d.ask) $("textarea", m).before(el("p", { className: "medask" }, el("b", { textContent: "이 질문으로 묵상하셔도 좋습니다" }), d.ask));   // 질문은 도움말일 뿐, 답하지 않아도 된다
+    if (focus) setTimeout(() => $("textarea", m).focus(), 0); return m; };
   const box = el("div", { className: "dbox" }, el("h3", { textContent: "나의 묵상" }), ...mine.map(n => { const c = card(n, null); c.dataset.id = n.id; return c; }));
   const left = drafts[dkey] && (!drafts[dkey].who || drafts[dkey].who === user?.id);
   if (!mine.length || left && shut !== d.key) box.append(write());
