@@ -200,6 +200,39 @@ button.dplay{font:inherit;border:0;width:100%;text-align:left;cursor:pointer}.dp
 #dawnview summary{cursor:pointer;min-height:46px;display:grid;place-items:center;border:1.5px solid var(--teal);border-radius:12px;color:var(--teal);font-weight:700;list-style:none}#dawnview summary::-webkit-details-marker{display:none}#dawnview details[open] summary{margin-bottom:8px}
 .dsave{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:12px;background:var(--teal);color:var(--surface);cursor:pointer}
 :is(.dtabs a,.dnav a,.dnav input,.dser a,.dplay,.dsave,#dawnview summary):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dfilm{position:relative;aspect-ratio:4/5;background:#0b0a09}.dfilm video{display:block;width:100%;height:100%;object-fit:cover}
+.dfilmb{position:absolute;right:12px;bottom:12px;min-height:48px;padding:10px 20px;border:0;border-radius:99px;background:#fffdf7;color:#2b2622;font:inherit;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.35)}.dfilmb:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dhead{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:12px 18px}.dhead p{margin:0}#day{scroll-margin-top:8px}
+.d4 .dkey{margin:6px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:1.6}.d4 .dkey li{display:list-item;padding:0;border:0}.dkey li::marker{color:var(--teal)}
+.dhead .dover{flex-basis:100%}#dawnview .dover{margin:0;color:var(--teal);font-size:15px;font-weight:700}
+.dgo{display:grid;place-items:center;min-height:48px;border-radius:99px;border:1px solid var(--teal);color:var(--teal);font-weight:700;text-decoration:none}
+#dnav{display:flex;flex-direction:column;gap:14px}
+/* 전체 읽기표 */
+.pgo{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1.5px solid var(--teal);color:var(--ink);text-decoration:none;word-break:keep-all}.pgo>span{flex:1}.pgo b{display:block;font-family:var(--display);font-size:21px;color:var(--teal)}.pgo span span{font-size:16px;color:var(--muted)}
+.pgo>i,.proad summary>i{flex:none;width:11px;height:11px;border:solid var(--teal);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.pback{background:var(--surface)}
+#dawnview .pnow{margin:0;font-size:18px}.pnow b{color:var(--teal);font-size:22px}
+.pbar{height:10px;border-radius:99px;background:var(--teal-soft);overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.dbox.pcard{padding:8px 16px 8px 12px}
+.proad,.pdays{list-style:none;margin:0;padding:0}
+.proad>li{position:relative;padding-left:34px}
+.proad>li::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:3px;background:var(--line)}.proad>li:first-child::before{top:28px}.proad>li:last-child::before{bottom:auto;height:28px}
+.proad>li.gone::before{background:var(--teal)}
+.proad>li::after{content:"";position:absolute;left:5px;top:21px;width:15px;height:15px;box-sizing:border-box;border-radius:50%;background:var(--surface);border:3px solid var(--line)}
+.proad>li.gone::after{background:var(--teal);border-color:var(--teal)}
+.proad>li.here::after{left:1px;top:17px;width:23px;height:23px;background:var(--teal);border:5px solid var(--teal-soft);outline:2px solid var(--teal)}
+#dawnview .proad .psum::before,#dawnview .proad .psum::after{content:none}
+#dawnview .proad summary{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:56px;padding:14px 4px 14px 0;border:0;border-radius:8px;color:var(--ink);font-weight:400;text-align:left}#dawnview .proad details[open] summary{margin:0}
+.pt{order:1;flex:1;min-width:0;word-break:keep-all}.pt b{display:block;font-family:var(--display);font-size:21px;line-height:1.35}.pt span{display:block;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.5;color:var(--muted)}.here .pt b{color:var(--teal)}
+.proad .psum>i{order:2;width:9px;height:9px;margin-right:6px;transform:translateY(-3px) rotate(135deg);transition:transform .2s}.proad details[open] summary>i{transform:translateY(2px) rotate(-45deg)}
+.pdays{margin:0 0 14px;border-top:1px solid var(--line)}
+.pdays li>*{display:flex;gap:10px;align-items:baseline;min-height:48px;box-sizing:border-box;padding:10px 8px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.5}
+.pd{flex:none;width:82px;font-weight:400;font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums}.pr{flex:1;min-width:0;font-size:18px;word-break:keep-all;overflow-wrap:anywhere}
+.pdays .was .pr{color:var(--teal)}.pdays .is>*{background:var(--teal-soft);border-radius:10px;border-bottom-color:transparent;font-weight:700}.pdays .is .pd{color:var(--teal)}
+.pr em{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:var(--teal);color:var(--surface);font-style:normal;font-size:15px;font-weight:700}
+:is(.pgo,.dgo,.pdays a):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.proad summary>i{transition:none}}
+.pr>span{display:block}.pr>span:nth-last-child(2):has(+em){display:inline}
 </style>
 <style>
 /* 배경색(--bg)은 절기마다 어두워질 수 있어 쓰지 않는다. 글자 뒤에는 늘 --surface를 쓴다 */
@@ -7223,7 +7256,7 @@ dialog,.resume,.howto,.week,#nsum{word-break:keep-all}
 })();
 </script>
 
-<script type="application/json" id="read-config">{"pilot": true, "start": "20270101", "end": "20271231", "v": "cd6785149b", "books": {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"}}</script>
+<script type="application/json" id="read-config">{"pilot": true, "tab": "연대기 성경읽기", "name": "연대기 성경읽기", "over": "새벽말씀동행", "sermon": true, "plan": true, "start": "20270101", "end": "20271231", "v": "0e469d8c07", "books": {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"}}</script>
 <script>
 /* 새벽말씀동행: 위쪽 탭과 날마다의 말씀 화면. 자료는 read/ 폴더에 있고 build.py가 달마다 한 파일로 묶는다.
    나의 묵상 칸은 note/notes.js가 #med 자리에 채운다(노트쓰기를 꺼도 말씀 화면은 그대로 보인다). */
@@ -7242,7 +7275,7 @@ const today = () => { const t = seoul(); return t < R.start ? R.start : t > R.en
 const api = window.juboRead = { cur: null, books: R.books, label };
 
 const tab = (h, t) => el("a", { href: "#" + h, textContent: t });
-const home = tab("home", "주일 주보"), read = tab("dawn", "새벽말씀동행");
+const home = tab("home", "주일 주보"), read = tab("dawn", R.tab);
 const tabs = el("nav", { className: "dtabs" }, home, read); tabs.setAttribute("aria-label", "주보와 말씀"); $(".mast").after(tabs);
 
 const months = {};
@@ -7267,37 +7300,91 @@ function sound(a) {
   };
   return b;
 }
-const point = d => r => { const p = d.points[r], o = typeof p === "string" ? { text: [p] } : p; return el("li", {}, el("b", { textContent: r }), o.title ? el("strong", { textContent: o.title }) : null, ...[].concat(o.text).map(t => el("p", { textContent: t }))); };
+// 하루 영상: 누르지 않아도 소리 없이 시작하고, 단추를 누르면 처음부터 소리와 함께 나온다. 휴대폰이 막으면 그림(img)이 그대로 보인다
+function film(d) {
+  const v = el("video", { src: d.film, poster: d.img || "", muted: true, defaultMuted: true, playsInline: true, preload: "auto" }); v.setAttribute("aria-label", d.alt || d.theme || "오늘의 영상");
+  const b = el("button", { type: "button", className: "dfilmb" });
+  const say = () => b.textContent = v.ended ? "다시 보기" : v.paused ? "영상 보기" : v.muted ? "소리 켜기" : "소리 끄기";
+  ["play", "pause", "ended", "volumechange"].forEach(e => v.addEventListener(e, say));
+  let moved = false; const start = () => { v.currentTime = 0; v.play().catch(say); };
+  b.onclick = () => { moved = true; if (!v.paused && !v.muted) { v.muted = true; return; } v.muted = false; start(); };
+  v.onclick = () => { moved = true; v.paused ? v.play().catch(say) : v.pause(); };
+  say(); const w = el("div", { className: "dfilm" }, v, b);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(() => { if (v.isConnected && !moved) v.play().catch(say); }, 0);
+  return w;
+}
+const hush = () => { const v = $(".dfilm video"); if (v && !v.paused) v.pause(); };   // 다른 화면으로 가거나 말씀 녹음을 틀면 멈춘다
+document.addEventListener("click", e => { if (e.target.closest(".dplay")) hush(); });
+// 새벽설교를 찾아 들어온 분을 위한 길: 이번 주 주보에 붙은 새벽설교 영상을 그대로 보여 주고, 없으면 주보로 안내한다
+function dawnSermons() {
+  if (!R.sermon) return null;
+  const now = [...(document.querySelector(".dawn")?.querySelectorAll("a.dl") || [])].map(a => a.cloneNode(true));
+  return el("div", { className: "dbox" }, el("h3", { textContent: "새벽설교를 찾으시나요?" }), ...(now.length ? [el("p", { className: "m", textContent: "이번 주 새벽설교입니다." }), el("div", { className: "dawn" }, ...now)] : [el("p", { textContent: "스가랴와 말라기 새벽설교는 「주일 주보」의 교회소식에 올라옵니다." }), el("a", { className: "dgo", href: "#home", textContent: "주일 주보로 가기" })]));
+}
+// 장마다 적힌 본문을 묶어 적는다: 창세기 1장, 창세기 2장, 창세기 3장 → 창세기 1–3장
+const refs = (a, to = "–", sep = " · ") => { const g = []; for (const x of a) { const m = /^(\S+) (\d+)(장|편)$/.exec(x), p = g.at(-1); if (!m) { g.push({ raw: x }); continue; }
+  const c = +m[2]; if (p?.b !== m[1]) g.push({ b: m[1], u: m[3], r: [[c, c]] }); else if (p.r.at(-1)[1] === c - 1) p.r.at(-1)[1] = c; else p.r.push([c, c]); }
+  return g.map(p => p.raw || `${p.b} ${p.r.map(([x, y]) => x === y ? x : x + to + y).join(", ")}${p.u}`).join(sep); };
+const point = d => r => { const p = d.points[r], o = typeof p === "string" ? { text: [p] } : p; return el("li", {}, el("b", { textContent: r }), o.title ? el("strong", { textContent: o.title }) : null, o.lines ? el("ul", { className: "dkey" }, ...o.lines.map(t => el("li", { textContent: t }))) : null, ...[].concat(o.text || []).map(t => el("p", { textContent: t }))); };
+// 전체 읽기표: 열세 시대를 한 길로 잇고, 지금 있는 시대만 펼쳐 둔다. 지나온 날과 오늘은 눌러서 갈 수 있다
+const md = k => `${+k.slice(4, 6)}월 ${+k.slice(6)}일`;
+const planLink = () => R.plan ? el("a", { className: "pgo", href: "#plan" }, el("span", {}, el("b", { textContent: "전체 읽기표 보기" }), el("span", { textContent: "창세기부터 요한계시록까지, 1년의 길" })), el("i", { ariaHidden: "true" })) : null;
+let planData;
+async function drawPlan() {
+  want = "plan"; api.cur = null; $("#med").replaceChildren(); $("#dnav").replaceChildren(); const body = $("#day");
+  const back = () => el("a", { className: "dgo pback", href: "#dawn", textContent: "오늘 말씀으로 가기" });
+  try { planData ||= await fetch(`read/plan.json?v=${R.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); } catch (e) {
+    if (want !== "plan") return; const b = el("button", { type: "button", className: "dsave", textContent: "다시 불러오기" }); b.onclick = drawPlan;
+    body.replaceChildren(el("div", { className: "dbox" }, el("h2", { textContent: "전체 읽기표" }), el("p", { textContent: "읽기표를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요." }), b)); return;
+  }
+  if (want !== "plan") return;
+  const { eras, days } = planData, t = today(), begun = seoul() >= R.start, now = Math.round((date(t) - date(R.start)) / 864e5), all = days.length;
+  const road = el("ol", { className: "proad" }, ...eras.map(([name, from], i) => {
+    const a = from - 1, z = (eras[i + 1]?.[1] ?? all + 1) - 2, here = now >= a && now <= z, past = now > z;
+    const books = [...new Set(days.slice(a, z + 1).flat().map(x => x.split(" ")[0]))], m = books.slice(0, 3).join("").length > 11 && books.length > 3 ? 2 : 3, some = books.slice(0, m).join(", ") + (books.length > m ? ` 외\u00a0${books.length - m}권` : "");
+    const rows = el("ol", { className: "pdays" }); let made = false;
+    const fill = () => { if (made) return; made = true; rows.append(...days.slice(a, z + 1).map((r, j) => { const n = a + j, k = add(R.start, n), is = n === now, kids = [el("span", { className: "pd", textContent: md(k) }), el("span", { className: "pr" }, ...refs(r).split(" · ").map(x => el("span", { textContent: x.replace(/–/g, "\u2060–\u2060") })), is ? el("em", { textContent: begun ? "오늘" : "첫날" }) : null)];
+      const row = n <= now ? el("a", { href: "#d" + k }, ...kids) : el("div", {}, ...kids); if (is) row.setAttribute("aria-current", "date"); return el("li", { className: is ? "is" : n < now ? "was" : "" }, row); })); };
+    const box = el("details", { open: here }, el("summary", { className: "psum" }, el("span", { className: "pt" }, el("b", { textContent: name }), el("span", { textContent: `${md(add(R.start, a))} – ${md(add(R.start, z))}` }), el("span", { textContent: some })), el("i", { ariaHidden: "true" })), rows);
+    if (here) fill(); box.addEventListener("toggle", () => { if (box.open) fill(); });
+    return el("li", { className: here ? "here" : past ? "gone" : "" }, box);
+  }));
+  const bar = el("div", { className: "pbar" }, el("i")); bar.firstChild.style.width = Math.max(1.5, (now + (begun ? 1 : 0)) / all * 100) + "%"; bar.setAttribute("aria-hidden", "true");
+  body.replaceChildren(el("div", { className: "dbox" }, el("div", {}, R.over ? el("p", { className: "dover", textContent: R.name }) : null, el("h2", { textContent: "전체 읽기표" })), el("p", { className: "pnow" }, begun ? `${all}일 가운데 ` : "1월 1일에 시작합니다", begun ? el("b", { textContent: `${now + 1}일째` }) : ""), bar, el("p", { className: "m", textContent: "시대를 누르면 날마다 읽을 말씀이 펼쳐집니다." })), el("div", { className: "dbox pcard" }, road), back());
+}
 let want = "";
 async function draw(k) {
   want = k; const body = $("#day");
-  if (api.cur?.key !== k) { api.cur = null; $("#med").replaceChildren(); body.replaceChildren(el("div", { className: "dbox" }, el("h2", { textContent: "새벽말씀동행" }), el("p", { className: "m", textContent: label(k) }), el("p", { textContent: "말씀을 불러오고 있습니다." }))); }
+  if (api.cur?.key !== k) { api.cur = null; $("#med").replaceChildren(); body.replaceChildren(el("div", { className: "dbox" }, el("h2", { textContent: R.name }), el("p", { className: "m", textContent: label(k) }), el("p", { textContent: "말씀을 불러오고 있습니다." }))); }
   let d; try { d = (await month(k))[k]; if (!d) throw new Error("none"); } catch (e) {
     if (want !== k) return; const b = el("button", { type: "button", className: "dsave", textContent: "다시 불러오기" }); b.onclick = () => draw(k);
-    body.replaceChildren(el("div", { className: "dbox" }, el("h2", { textContent: "새벽말씀동행" }), el("p", { textContent: "말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요." }), b)); return;
+    body.replaceChildren(el("div", { className: "dbox" }, el("h2", { textContent: R.name }), el("p", { textContent: "말씀을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요." }), b)); return;
   }
   if (want !== k) return;
   const n = Math.round((date(k) - date(R.start)) / 864e5) + 1, early = seoul() < R.start && k === R.start;
-  const theme = d.theme && (d.img ? el("figure", { className: "dpic" }, el("img", { src: d.img, alt: d.alt || "" }), d.titled ? null : el("figcaption", { textContent: d.theme })) : el("p", { className: "dtheme" }, el("span", { textContent: "오늘의 주제" }), d.theme));
+  const theme = d.theme && (d.img || d.film ? el("figure", { className: "dpic" }, d.film ? film(d) : el("img", { src: d.img, alt: d.alt || "" }), d.titled ? null : el("figcaption", { textContent: d.theme })) : el("p", { className: "dtheme" }, el("span", { textContent: "오늘의 주제" }), d.theme));
   const s = d.sermons || [];
+  const head = [R.over ? el("p", { className: "dover", textContent: R.over }) : null, el("h2", { textContent: R.name }), el("p", { className: "m", textContent: `${label(k)} · ${n}일째` })];
+  const info = [early ? el("p", { className: "m", textContent: "1월 1일부터 시작합니다. 첫날 말씀을 미리 보실 수 있습니다." }) : null, el("p", { className: "dread", textContent: refs(d.read) }), sound(d.audio)];
   body.replaceChildren(...[
-    el("div", { className: "dbox" }, el("div", {}, el("h2", { textContent: "새벽말씀동행" }), el("p", { className: "m", textContent: `${label(k)} · ${n}일째` })), early ? el("p", { className: "m", textContent: "1월 1일부터 시작합니다. 첫날 말씀을 미리 보실 수 있습니다." }) : null,
-      el("p", { className: "dread", textContent: d.read.join(", ") }), sound(d.audio)),
-    theme || null,
-    d.points ? el("div", { className: "dbox" }, el("h3", { textContent: "말씀 한 줄" }), el("ul", { className: "d4" }, ...d.read.map(point(d)))) : null,
+    // 영상이 있는 날: 제목 줄 → 영상 → 본문과 글. 없는 날은 전과 같다
+    ...(d.film ? [el("div", { className: "dbox dhead" }, ...head.filter(Boolean)), theme, el("div", { className: "dbox" }, ...info.filter(Boolean))] : [el("div", { className: "dbox" }, el("div", {}, ...head.filter(Boolean)), ...info.filter(Boolean)), theme || null]),
+    d.points ? el("div", { className: "dbox" }, el("h3", { textContent: Object.values(d.points).some(p => p.lines) ? "장별 핵심" : "말씀 한 줄" }), el("ul", { className: "d4" }, ...Object.keys(d.points).map(point(d)))) : null,
     s.length ? el("div", { className: "dbox" }, el("div", {}, el("h3", { textContent: "함께 들으면 좋은 새벽설교" }), el("p", { className: "m", textContent: "오늘 본문으로 전한 지난 설교입니다." })), list(s.slice(0, 2)), s.length > 2 ? el("details", {}, el("summary", { textContent: `${s.length - 2}편 더 보기` }), list(s.slice(2))) : null) : null,
     ].filter(Boolean));
-  $("#dnav").replaceChildren(nav(k));
-  api.cur = { key: k, read: d.read.join(", "), theme: d.theme || "", ask: d.ask || "" };
+  // 화면이 작아 영상이 잘리면, 제목 줄이 맨 위에 오도록 살짝 내려 준다
+  if (d.film && scrollY < 60) setTimeout(() => { const f = $(".dfilm"); if (f && scrollY < 60 && f.getBoundingClientRect().bottom > innerHeight) $("#day").scrollIntoView(); }, 60);
+  $("#dnav").replaceChildren(...[nav(k), planLink(), dawnSermons()].filter(Boolean));
+  api.cur = { key: k, read: refs(d.read, "-", ", "), theme: d.theme || "", ask: d.ask || "" };
   document.dispatchEvent(new Event("jubo-day"));
 }
 function route() {
   const h = location.hash.slice(1), m = /^d(\d{8})$/.exec(h), k = m ? m[1] : h === "dawn" ? today() : "", on = !!k && k >= R.start && k <= R.end;
-  const mine = on || h === "notes-d";
+  const plan = h === "plan" && R.plan, mine = on || plan || h === "notes-d";
   [[home, !mine], [read, mine]].forEach(([a, x]) => x ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (h === "home") setTimeout(() => scrollTo(0, 0), 40);   // 브라우저가 #home 자리로 내려 탭이 가려지는 것을 막는다
-  if (!on) return;
-  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "dawnview"); scrollTo(0, 0); draw(k);
+  if (!on && !plan) { hush(); return; }
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "dawnview"); scrollTo(0, 0); plan ? drawPlan() : draw(k);
 }
 addEventListener("hashchange", route);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && location.hash === "#dawn" && api.cur && api.cur.key !== today()) route(); });   // 밤새 열어 둔 화면
@@ -7471,7 +7558,7 @@ function med() {
   const left = drafts[dkey] && (!drafts[dkey].who || drafts[dkey].who === user?.id);
   if (!mine.length || left && shut !== d.key) box.append(write());
   else { const b = btn(left ? "이어 쓰기" : "더 쓰기", "lnk", () => { shut = ""; closeOpen(); b.replaceWith(write(true)); }); box.append(b); }
-  box.append(el("p", { className: "m", textContent: member ? "본인만 볼 수 있습니다." : "로그인하면 저장할 수 있고, 본인만 봅니다." }), el("a", { className: "pill", href: "#notes-d", textContent: "내 묵상 모아 보기", style: "justify-content:center" }));
+  box.append(el("p", { className: "m", textContent: member ? "본인만 볼 수 있습니다." : "로그인하면 묵상을 저장할 수 있고, 저장한 내용은 본인만 볼 수 있습니다." }), el("a", { className: "pill", href: "#notes-d", textContent: "내 묵상 모아 보기", style: "justify-content:center" }));
   slot.replaceChildren(box);
 }
 document.addEventListener("jubo-day", () => { med(); head(); });
