@@ -233,6 +233,21 @@ button.dplay{font:inherit;border:0;width:100%;text-align:left;cursor:pointer}.dp
 :is(.pgo,.dgo,.pdays a):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.proad summary>i{transition:none}}
 .pr>span{display:block}.pr>span:nth-last-child(2):has(+em){display:inline}
+
+/* 읽기표에 입힌 그림 */
+.pgo img,.proad .psum img{flex:none;width:58px;height:58px;border-radius:50%;display:block;background:var(--surface)}
+.pgo b{line-height:1.3}
+.proad>li{padding-left:0}.proad>li::after{content:none}
+.proad>li::before{left:35px;width:4px;background:var(--teal)}.proad>li:first-child::before{top:40px}.proad>li:last-child::before{height:40px}
+.proad details{position:relative}
+#dawnview .proad summary{gap:14px;padding:10px 4px 10px 8px;min-height:78px}
+.proad .psum img{order:0}
+.proad .here{margin:6px 0}.proad .here .psum{background:var(--teal-soft);box-shadow:inset 0 0 0 2.5px var(--teal);border-radius:14px!important}
+.pt em{display:table;margin-bottom:3px;padding:1px 12px;border-radius:99px;background:var(--teal);color:var(--surface);font-style:normal;font-size:15px;font-weight:700}
+.proad .gone .psum img{filter:grayscale(.75)}
+.proad .jesus .pt b{color:#8a6100}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .proad .jesus .pt b{color:#e6bd55}}:root[data-theme=dark] .proad .jesus .pt b{color:#e6bd55}
+.pdays{position:relative;background:var(--surface);margin:0;padding:6px 0 14px;border-top:0}
 </style>
 <style>
 /* 배경색(--bg)은 절기마다 어두워질 수 있어 쓰지 않는다. 글자 뒤에는 늘 --surface를 쓴다 */
@@ -7256,7 +7271,7 @@ dialog,.resume,.howto,.week,#nsum{word-break:keep-all}
 })();
 </script>
 
-<script type="application/json" id="read-config">{"pilot": true, "open": "2027-01-01T05:00:00+09:00", "tab": "연대기 성경읽기", "name": "연대기 성경읽기", "over": "새벽말씀동행", "sermon": true, "plan": true, "start": "20270101", "end": "20271231", "v": "12ae923fb9", "books": {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"}}</script>
+<script type="application/json" id="read-config">{"pilot": true, "open": "2027-01-01T05:00:00+09:00", "tab": "연대기 성경읽기", "name": "연대기 성경읽기", "over": "새벽말씀동행", "sermon": true, "plan": true, "eras": [["창조와 족장들", 1], ["욥 이야기", 18], ["출애굽과 광야", 30], ["가나안 정착과 사사들", 82], ["사무엘·사울·다윗", 98], ["솔로몬", 145], ["갈라진 두 나라", 170], ["홀로 남은 유다", 191], ["유다의 마지막", 211], ["포로 시대", 237], ["돌아온 사람들", 257], ["예수님의 생애", 274], ["처음 교회", 320]], "start": "20270101", "end": "20271231", "v": "12ae923fb9", "books": {"창": "창세기", "출": "출애굽기", "레": "레위기", "민": "민수기", "신": "신명기", "수": "여호수아", "삿": "사사기", "룻": "룻기", "삼상": "사무엘상", "삼하": "사무엘하", "왕상": "열왕기상", "왕하": "열왕기하", "대상": "역대상", "대하": "역대하", "스": "에스라", "느": "느헤미야", "에": "에스더", "욥": "욥기", "시": "시편", "잠": "잠언", "전": "전도서", "아": "아가", "사": "이사야", "렘": "예레미야", "애": "예레미야애가", "겔": "에스겔", "단": "다니엘", "호": "호세아", "욜": "요엘", "암": "아모스", "옵": "오바댜", "욘": "요나", "미": "미가", "나": "나훔", "합": "하박국", "습": "스바냐", "학": "학개", "슥": "스가랴", "말": "말라기", "마": "마태복음", "막": "마가복음", "눅": "누가복음", "요": "요한복음", "행": "사도행전", "롬": "로마서", "고전": "고린도전서", "고후": "고린도후서", "갈": "갈라디아서", "엡": "에베소서", "빌": "빌립보서", "골": "골로새서", "살전": "데살로니가전서", "살후": "데살로니가후서", "딤전": "디모데전서", "딤후": "디모데후서", "딛": "디도서", "몬": "빌레몬서", "히": "히브리서", "약": "야고보서", "벧전": "베드로전서", "벧후": "베드로후서", "요일": "요한일서", "요이": "요한이서", "요삼": "요한삼서", "유": "유다서", "계": "요한계시록"}}</script>
 <script>
 /* 새벽말씀동행: 위쪽 탭과 날마다의 말씀 화면. 자료는 read/ 폴더에 있고 build.py가 달마다 한 파일로 묶는다.
    나의 묵상 칸은 note/notes.js가 #med 자리에 채운다(노트쓰기를 꺼도 말씀 화면은 그대로 보인다). */
@@ -7330,9 +7345,14 @@ const refs = (a, to = "–", sep = " · ") => { const g = []; for (const x of a)
   const c = +m[2]; if (p?.b !== m[1]) g.push({ b: m[1], u: m[3], r: [[c, c]] }); else if (p.r.at(-1)[1] === c - 1) p.r.at(-1)[1] = c; else p.r.push([c, c]); }
   return g.map(p => p.raw || `${p.b} ${p.r.map(([x, y]) => x === y ? x : x + to + y).join(", ")}${p.u}`).join(sep); };
 const point = d => r => { const p = d.points[r], o = typeof p === "string" ? { text: [p] } : p; return el("li", {}, el("b", { textContent: r }), o.title ? el("strong", { textContent: o.title }) : null, o.lines ? el("ul", { className: "dkey" }, ...o.lines.map(t => el("li", { textContent: t }))) : null, ...[].concat(o.text || []).map(t => el("p", { textContent: t }))); };
-// 전체 읽기표: 열세 시대를 한 길로 잇고, 지금 있는 시대만 펼쳐 둔다. 지나온 날과 오늘은 눌러서 갈 수 있다
+// 전체 읽기표: 열세 시대를 그림과 함께 한 길로 잇는다. 흐름이 한눈에 보이도록 처음에는 모두 접어 두고, 지금 있는 시대에 표시를 붙인다. 지나온 날과 오늘은 눌러서 갈 수 있다
 const md = k => `${+k.slice(4, 6)}월 ${+k.slice(6)}일`;
-const planLink = () => R.plan ? el("a", { className: "pgo", href: "#plan" }, el("span", {}, el("b", { textContent: "전체 읽기표 보기" }), el("span", { textContent: "창세기부터 요한계시록까지, 1년의 길" })), el("i", { ariaHidden: "true" })) : null;
+const eraPic = i => el("img", { src: `read/era/${i + 1}.jpg`, alt: "", width: 58, height: 58 });   // 시대마다 둥근 그림 하나(read/era)
+// 읽기표로 들어가는 칸: 보고 있는 날의 시대를 그림과 함께 보여 준다
+const planLink = k => {
+  if (!R.plan) return null; const n = Math.round((date(k) - date(R.start)) / 864e5) + 1; let i = 0; R.eras.forEach((e, j) => { if (e[1] <= n) i = j; });
+  return el("a", { className: "pgo", href: "#plan" }, eraPic(i), el("span", {}, el("span", { textContent: "지금 걷는 길" }), el("b", { textContent: R.eras[i][0] }), el("span", { textContent: "전체 읽기표 보기" })), el("i", { ariaHidden: "true" }));
+};
 let planData;
 async function drawPlan() {
   want = "plan"; api.cur = null; $("#med").replaceChildren(); $("#dnav").replaceChildren(); const body = $("#day");
@@ -7349,9 +7369,9 @@ async function drawPlan() {
     const rows = el("ol", { className: "pdays" }); let made = false;
     const fill = () => { if (made) return; made = true; rows.append(...days.slice(a, z + 1).map((r, j) => { const n = a + j, k = add(R.start, n), is = n === now, kids = [el("span", { className: "pd", textContent: md(k) }), el("span", { className: "pr" }, ...refs(r).split(" · ").map(x => el("span", { textContent: x.replace(/–/g, "\u2060–\u2060") })), is ? el("em", { textContent: begun ? "오늘" : "첫날" }) : null)];
       const row = n <= now ? el("a", { href: "#d" + k }, ...kids) : el("div", {}, ...kids); if (is) row.setAttribute("aria-current", "date"); return el("li", { className: is ? "is" : n < now ? "was" : "" }, row); })); };
-    const box = el("details", { open: here }, el("summary", { className: "psum" }, el("span", { className: "pt" }, el("b", { textContent: name }), el("span", { textContent: `${md(add(R.start, a))} – ${md(add(R.start, z))}` }), el("span", { textContent: some })), el("i", { ariaHidden: "true" })), rows);
-    if (here) fill(); box.addEventListener("toggle", () => { if (box.open) fill(); });
-    return el("li", { className: here ? "here" : past ? "gone" : "" }, box);
+    const box = el("details", {}, el("summary", { className: "psum" }, eraPic(i), el("span", { className: "pt" }, here ? el("em", { textContent: begun ? "오늘은 여기" : "여기서 시작합니다" }) : null, el("b", { textContent: name }), el("span", { textContent: `${md(add(R.start, a))} – ${md(add(R.start, z))}` }), el("span", { textContent: some })), el("i", { ariaHidden: "true" })), rows);
+    box.addEventListener("toggle", () => { if (box.open) fill(); });
+    return el("li", { className: (here ? "here" : past ? "gone" : "") + (name === "예수님의 생애" ? " jesus" : "") }, box);
   }));
   const bar = el("div", { className: "pbar" }, el("i")); bar.firstChild.style.width = Math.max(1.5, (now + (begun ? 1 : 0)) / all * 100) + "%"; bar.setAttribute("aria-hidden", "true");
   body.replaceChildren(el("div", { className: "dbox" }, el("div", {}, R.over ? el("p", { className: "dover", textContent: R.name }) : null, el("h2", { textContent: "전체 읽기표" })), el("p", { className: "pnow" }, begun ? `${all}일 가운데 ` : "1월 1일에 시작합니다", begun ? el("b", { textContent: `${now + 1}일째` }) : ""), bar, el("p", { className: "m", textContent: "시대를 누르면 날마다 읽을 말씀이 펼쳐집니다." })), el("div", { className: "dbox pcard" }, road), back());
@@ -7378,7 +7398,7 @@ async function draw(k) {
     ].filter(Boolean));
   // 화면이 작아 영상이 잘리면, 제목 줄이 맨 위에 오도록 살짝 내려 준다
   if (d.film && scrollY < 60) setTimeout(() => { const f = $(".dfilm"); if (f && scrollY < 60 && f.getBoundingClientRect().bottom > innerHeight) $("#day").scrollIntoView(); }, 60);
-  $("#dnav").replaceChildren(...[nav(k), planLink(), dawnSermons()].filter(Boolean));
+  $("#dnav").replaceChildren(...[nav(k), planLink(k), dawnSermons()].filter(Boolean));
   api.cur = { key: k, read: refs(d.read, "-", ", "), theme: d.theme || "", ask: d.ask || "" };
   document.dispatchEvent(new Event("jubo-day"));
 }
