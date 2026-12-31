@@ -186,7 +186,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.6}
 .dnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .dnav a{min-height:44px;display:flex;align-items:center;padding:0 8px;font-weight:700;font-size:16px;color:var(--teal);text-decoration:none}.dnav a:last-child{justify-content:flex-end}
 .dnav input{font:inherit;font-size:16px;min-height:44px;width:150px;padding:4px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-button.dplay{font:inherit;border:0;width:100%;text-align:left;cursor:pointer}.dplay b{font-size:20px}.dvid{display:flex;flex-direction:column;gap:4px}.dvid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.dvid a{min-height:44px;display:grid;place-items:center;color:var(--teal);font-size:16px}
+button.dplay{font:inherit;border:0;width:100%;text-align:left;cursor:pointer}.dplay b{font-size:20px}.dvid{display:flex;flex-direction:column;gap:4px}.dseat{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000}.dvid a{min-height:44px;display:grid;place-items:center;color:var(--teal);font-size:16px}
 .dplay{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--teal-soft);color:var(--ink);text-decoration:none}.dplay.col{flex-direction:column;align-items:stretch;gap:8px}.dplay audio{width:100%}
 .dplay i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--teal);display:grid;place-items:center}.dplay i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--surface);margin-left:4px}
 .dpic{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);color:var(--ink)}.dpic img{display:block;width:100%;height:auto}
@@ -248,6 +248,16 @@ button.dplay{font:inherit;border:0;width:100%;text-align:left;cursor:pointer}.dp
 .proad .jesus .pt b{color:#8a6100}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .proad .jesus .pt b{color:#e6bd55}}:root[data-theme=dark] .proad .jesus .pt b{color:#e6bd55}
 .pdays{position:relative;background:var(--surface);margin:0;padding:6px 0 14px;border-top:0}
+
+/* 듣고 있는 말씀: 그날 화면에서는 재생 자리에 겹치고(.on), 다른 화면에서는 탭 아래 한 칸이 된다 */
+.dkeep{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:-12px;word-break:keep-all}
+.dkeep iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+.dkeep div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 0 6px}
+.dkeep a{flex:1;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:none;font-size:18px}
+.dkeep button{flex:none;font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--teal);background:none;color:var(--teal);cursor:pointer}
+.dkeep.on{position:absolute;z-index:2;margin:0;padding:0;border:0;background:none}.dkeep.on iframe{border-radius:12px}.dkeep.on div{display:none}
+:is(.dkeep a,.dkeep button):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media print{.dkeep{display:none}}
 </style>
 <style>
 /* 배경색(--bg)은 절기마다 어두워질 수 있어 쓰지 않는다. 글자 뒤에는 늘 --surface를 쓴다 */
@@ -7415,14 +7425,33 @@ function nav(k) {
 function sound(a) {
   if (!a) return null;
   if (/^https:\/\/|^read\//.test(a) && /\.(mp3|m4a)$/.test(a)) { const p = el("audio", { controls: true, preload: "none", src: a }); p.setAttribute("aria-label", "오늘 말씀 녹음"); return el("div", { className: "dplay col" }, el("b", { textContent: "오늘 말씀 듣기" }), p); }
-  // 누르면 이 자리에서 바로 재생된다. 들으면서 아래 그림을 볼 수 있다. 누르기 전에는 유튜브에 접속하지 않는다
+  // 누르면 이 자리에서 바로 재생된다. 누르기 전에는 유튜브에 접속하지 않는다. 듣고 있던 날로 돌아오면 재생 자리만 다시 만든다
+  if (kept?.v === a) return seat(a);
   const b = el("button", { type: "button", className: "dplay" }, el("i", { ariaHidden: "true" }), el("b", { textContent: "오늘 말씀 듣기" }));
-  b.onclick = () => {
-    const f = el("iframe", { src: `https://www.youtube-nocookie.com/embed/${a}?autoplay=1&playsinline=1&rel=0`, title: "오늘 말씀 녹음", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", referrerPolicy: "strict-origin-when-cross-origin" });
-    b.replaceWith(el("div", { className: "dvid" }, f, el("a", { href: "https://www.youtube.com/watch?v=" + a, target: "_blank", rel: "noopener", textContent: "소리가 안 나오면 유튜브에서 듣기" }))); f.focus();
-  };
+  b.onclick = () => { b.replaceWith(seat(a)); keep(a, api.cur?.key || want); };
   return b;
 }
+// 말씀 녹음 재생기: 화면을 옮겨도 소리가 이어지도록 화면(.view) 바깥에 하나만 둔다. iframe은 자리를 옮기면 처음부터 다시 시작하므로,
+// 문서 안의 자리는 그대로 두고 모양만 바꾼다. 그날 화면에서는 재생 자리(.dseat) 위에 겹치고, 다른 화면에서는 탭 아래 작은 칸이 된다
+let kept = null;
+const seat = a => { const s = el("div", { className: "dseat" }); s.dataset.v = a; return el("div", { className: "dvid" }, s, el("a", { href: "https://www.youtube.com/watch?v=" + a, target: "_blank", rel: "noopener", textContent: "소리가 안 나오면 유튜브에서 듣기" })); };
+function place() {
+  if (!kept) return; const n = kept.node, s = $(`.dseat[data-v="${kept.v}"]`), on = !!s?.getClientRects().length; n.classList.toggle("on", on);
+  if (!on) { n.removeAttribute("style"); return; }
+  const r = s.getBoundingClientRect(), w = n.parentElement.getBoundingClientRect(); n.style.cssText = `top:${r.top - w.top}px;left:${r.left - w.left}px;width:${r.width}px`;
+}
+const watch = new ResizeObserver(place);
+function stopKeep() { if (!kept) return; const s = $(`.dseat[data-v="${kept.v}"]`), a = kept.v; kept.node.remove(); kept = null; s?.parentElement.replaceWith(sound(a)); }
+function keep(a, k) {
+  stopKeep(); hush();
+  const f = el("iframe", { src: `https://www.youtube-nocookie.com/embed/${a}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`, title: "말씀 녹음", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", referrerPolicy: "strict-origin-when-cross-origin" });
+  const x = el("button", { type: "button", textContent: "그만 듣기" }); x.onclick = stopKeep;
+  const n = el("section", { className: "dkeep" }, f, el("div", {}, el("a", { href: "#d" + k }, el("b", { textContent: `${md(k)} 말씀 듣는 중` })), x)); n.setAttribute("aria-label", "듣고 있는 말씀");
+  kept = { v: a, node: n }; tabs.after(n); watch.observe(n.parentElement); place(); f.focus({ preventScroll: true });
+}
+// 다른 소리(여는 영상, 설교 영상)를 켜면 말씀 녹음은 잠시 멈춘다
+const rest = () => kept?.node.querySelector("iframe").contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', "https://www.youtube-nocookie.com");
+document.addEventListener("click", e => { if (e.target.closest(".svp[data-yt]")) rest(); }, true);
 // 하루 영상: 누르지 않아도 소리 없이 시작하고, 단추를 누르면 처음부터 소리와 함께 나온다. 휴대폰이 막으면 그림(img)이 그대로 보인다
 function film(d) {
   const v = el("video", { src: d.film, poster: d.img || "", muted: true, defaultMuted: true, playsInline: true, preload: "auto" }); v.setAttribute("aria-label", d.alt || d.theme || "오늘의 영상");
@@ -7430,7 +7459,7 @@ function film(d) {
   const say = () => b.textContent = v.ended ? "다시 보기" : v.paused ? "영상 보기" : v.muted ? "소리 켜기" : "소리 끄기";
   ["play", "pause", "ended", "volumechange"].forEach(e => v.addEventListener(e, say));
   let moved = false; const start = () => { v.currentTime = 0; v.play().catch(say); };
-  b.onclick = () => { moved = true; if (!v.paused && !v.muted) { v.muted = true; return; } v.muted = false; start(); };
+  b.onclick = () => { moved = true; if (!v.paused && !v.muted) { v.muted = true; return; } v.muted = false; rest(); start(); };
   v.onclick = () => { moved = true; v.paused ? v.play().catch(say) : v.pause(); };
   say(); const w = el("div", { className: "dfilm" }, v, b);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(() => { if (v.isConnected && !moved) v.play().catch(say); }, 0);
@@ -7504,13 +7533,14 @@ async function draw(k) {
   if (d.film && scrollY < 60) setTimeout(() => { const f = $(".dfilm"); if (f && scrollY < 60 && f.getBoundingClientRect().bottom > innerHeight) $("#day").scrollIntoView(); }, 60);
   $("#dnav").replaceChildren(...[nav(k), planLink(k), dawnSermons()].filter(Boolean));
   api.cur = { key: k, read: refs(d.read, "-", ", "), theme: d.theme || "", ask: d.ask || "" };
-  document.dispatchEvent(new Event("jubo-day"));
+  document.dispatchEvent(new Event("jubo-day")); place();
 }
 function route() {
   const h = location.hash.slice(1), m = /^d(\d{8})$/.exec(h), k = m ? m[1] : h === "dawn" ? today() : "", on = !!k && k >= R.start && k <= R.end;
   const plan = h === "plan" && R.plan, mine = on || plan || h === "notes-d";
   [[home, !mine], [read, mine]].forEach(([a, x]) => x ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (h === "home") setTimeout(() => scrollTo(0, 0), 40);   // 브라우저가 #home 자리로 내려 탭이 가려지는 것을 막는다
+  setTimeout(place, 0);
   if (!on && !plan) { hush(); return; }
   document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "dawnview"); scrollTo(0, 0); plan ? drawPlan() : draw(k);
 }
@@ -7888,7 +7918,7 @@ if (returned) { store.set("jubo-note-back", ""); if (back && !$(".has,.memo")) d
 
 <script>
 /* 홈 화면에 추가한 주보: 다시 열 때 서버에 새 버전이 있으면 새로고침한다 */
-(function(){var tag=null;function check(){fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'}).then(function(r){var v=r.headers.get('etag')||r.headers.get('last-modified');if(!v)return;if(tag&&v!==tag){location.reload();}tag=v;}).catch(function(){});}
+(function(){var tag=null;function check(){fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'}).then(function(r){var v=r.headers.get('etag')||r.headers.get('last-modified');if(!v)return;if(tag&&v!==tag){if(document.querySelector('.dkeep'))return;location.reload();}tag=v;}).catch(function(){});}
 check();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();});window.addEventListener('pageshow',function(e){if(e.persisted)check();});})();
 </script>
 </body></html>
